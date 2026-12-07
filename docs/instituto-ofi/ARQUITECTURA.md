@@ -1,196 +1,308 @@
 # Instituto Ofi: plan de arquitectura digital
 
-> Estado: **borrador v0.1** (07/12/2026). Documento de trabajo para decidir qué necesitamos antes de construir.
+> **Borrador v0.2** · 07/12/2026
+> Instituto de inglés en Barranqueras, Chaco, con más de 25 años de trayectoria. Prepara alumnos desde el nivel inicial (nivel 0) hasta exámenes internacionales.
 
-## 1. Objetivo
+## 1. Resumen
 
-Armar un ecosistema digital simple, barato de mantener y administrable por personas no técnicas, con cuatro piezas:
-
-| Pieza | Rol | Quién la usa a diario |
-|---|---|---|
-| **Canva** | Fábrica de diseños (posts, historias, banners, flyers) | Comunicación / dirección |
-| **Web** | Información oficial e imágenes: la "fuente de verdad" | Público, familias, alumnos |
-| **Instagram** | Difusión de imágenes institucionales | Comunicación |
-| **Bot de WhatsApp** | Responder consultas frecuentes y derivar a una persona | Público, secretaría |
-
-Idea central: **se diseña una vez en Canva, se publica en Instagram y en la web, y el bot responde con la misma información que tiene la web.**
-
-## 2. Diagrama general
+| Canal | Qué hacemos | Herramienta | Quién publica |
+|---|---|---|---|
+| **Web** | Diseño del sitio e información institucional | WordPress (dominio ya existente) | Vos, o me pedís contenido listo para publicar |
+| **Canva** | Calendario de cumpleaños del mes, cumpleaños individuales y publicaciones informativas | Canva + planilla de cumpleaños | Vos (o yo, si se conecta Canva) |
+| **Instagram** | Me pasás imagen + idea de texto y se publica | Instagram profesional + Meta Business Suite | Ver opciones en la sección 5 |
+| **Bot WhatsApp** | Responde horarios, fechas, importes, direcciones, etc. | Base de conocimiento propia + WhatsApp | Separado de todo al principio |
 
 ```mermaid
 flowchart LR
-    subgraph Base["Cuentas base (a nombre del Instituto)"]
-        G[Email institucional<br/>+ dominio]
-        M[Meta Business Portfolio]
-    end
-
-    C[Canva<br/>Brand Kit + plantillas] -->|exporta / programa| IG[Instagram<br/>cuenta profesional]
-    C -->|exporta imágenes| W[Web<br/>institutoofi.com.ar]
-    D[(Contenido central<br/>cursos, horarios, FAQ)] --> W
-    D --> B[Bot WhatsApp]
+    P[(Planilla de<br/>cumpleaños)] --> C[Canva<br/>plantillas]
+    C -->|imagen| IG[Instagram]
+    C -->|imagen| W[WordPress<br/>web]
+    K[(Base de conocimiento<br/>del bot)] --> B[Bot WhatsApp]
+    W -. "más adelante" .-> K
+    W -->|botón| B
     IG -->|link en bio| W
-    W -->|botón WhatsApp| B
-    B -->|"hablar con una persona"| S[Secretaría]
-    M --- IG
-    M --- B
-    G --- C
-    G --- M
 ```
 
-## 3. Cuentas base (fase 0, lo primero de todo)
+El bot arranca **aislado**, con su propia base de conocimiento. La línea punteada es la conexión futura: que también lea lo que se publica en la web.
 
-Todo debe quedar **a nombre del Instituto**, no de una persona, para no perder accesos si alguien se va.
+---
 
-- [ ] **Dominio**: p. ej. `institutoofi.com.ar` (se registra en [nic.ar](https://nic.ar), pide CUIT/CUIL del titular) o `.com`/`.edu.ar` según corresponda. `.edu.ar` es solo para instituciones educativas reconocidas: confirmar si aplica.
-- [ ] **Email institucional**: `info@`, `secretaria@`, `comunicacion@`. Opciones: Google Workspace (Google ofrece *Workspace for Education* gratis para instituciones elegibles), Zoho Mail (tiene plan gratuito) o el correo del hosting.
-- [ ] **Gestor de contraseñas compartido** (Bitwarden, 1Password) y **verificación en dos pasos** en todas las cuentas.
-- [ ] **Meta Business Portfolio** (ex Business Manager): agrupa la Página de Facebook, Instagram y WhatsApp. Es necesario para programar publicaciones, para la API de WhatsApp y para verificar el negocio. Tener a mano: razón social, CUIT, domicilio, teléfono y web.
-- [ ] **Página de Facebook** del Instituto (aunque no se use mucho, Meta la necesita para vincular Instagram y WhatsApp).
-- [ ] **Google Business Profile** (ficha en Google Maps) apuntando a la web y al WhatsApp.
+## 2. Cómo trabajamos juntos
+
+| Vos me pasás | Yo te devuelvo |
+|---|---|
+| Tema o novedad ("arrancan las inscripciones 2027") | Texto para la web + texto para Instagram + mensaje para WhatsApp |
+| Imagen + idea de texto | Copy final para Instagram (texto, emojis, hashtags, llamado a la acción) y alt text |
+| Lista de cumpleaños del mes | Planilla lista para Canva (creación masiva) + textos de saludo |
+| Pedido de página nueva para la web | Estructura y contenido de la página, listos para pegar en el editor de WordPress |
+| Datos actualizados (cuotas, horarios) | Base de conocimiento del bot actualizada |
+
+---
+
+## 3. Web (WordPress)
+
+### 3.1 Datos que necesito confirmar
+- ¿Es **WordPress.com** (alojado por WordPress) o **WordPress autoalojado** (en un hosting propio)? Esto cambia qué plugins se pueden instalar.
+- ¿Qué tema usa hoy? ¿Hay algo publicado que haya que conservar?
+
+### 3.2 Mapa del sitio propuesto
+
+1. **Inicio**
+   - Banner: "Más de 25 años enseñando inglés en Barranqueras"
+   - Accesos rápidos: Cursos · Exámenes internacionales · Inscripciones · WhatsApp
+   - Bloque de confianza: años de trayectoria, alumnos aprobados en exámenes, testimonios
+   - Últimas novedades
+2. **Nosotros**: historia (25+ años), equipo docente, metodología, instalaciones.
+3. **Cursos**: una tarjeta o página por segmento:
+   - Niños
+   - Adolescentes
+   - Adultos (desde nivel 0)
+   - Clases particulares / apoyo escolar (si se ofrecen)
+4. **Exámenes internacionales**: qué exámenes se preparan (p. ej. Cambridge English: A2 Key, B1 Preliminary, B2 First, C1 Advanced, u otros: **confirmar cuáles**), para qué sirve cada uno, edades, fechas de examen y resultados de alumnos.
+5. **Inscripciones**: pasos, documentación, fechas, formulario de preinscripción y botón de WhatsApp.
+6. **Novedades**: entradas de blog con las publicaciones informativas (las mismas de Instagram).
+7. **Galería**: actos, entregas de certificados, eventos.
+8. **Contacto**: dirección + Google Maps, horarios de secretaría, teléfono, email, redes.
+9. **Preguntas frecuentes**.
+10. **Política de privacidad**.
+
+### 3.3 Diseño
+
+- **Identidad**: tomar logo y colores actuales del Instituto. Si no hay manual de marca, lo definimos y queda cargado igual en WordPress y en Canva.
+- **Tono**: cercano y profesional, con trayectoria pero actual. Guiños en inglés en los títulos ("Welcome!", "Our courses").
+- **Tema sugerido**: un tema de bloques liviano y flexible (Twenty Twenty-Five, Kadence o Astra), editable desde el editor visual de WordPress.
+- **Mobile primero**: la mayoría del tráfico va a llegar desde Instagram y WhatsApp, en el celular.
+
+### 3.4 Plugins recomendados (si es WordPress autoalojado o un plan que los permita)
+
+| Función | Opción |
+|---|---|
+| Botón flotante de WhatsApp | Joinchat |
+| Formulario de preinscripción / contacto | WPForms Lite o Contact Form 7 |
+| SEO | Yoast SEO o Rank Math |
+| Estadísticas | Site Kit by Google (Analytics + Search Console) |
+| Copias de seguridad | UpdraftPlus |
+| Seguridad | Wordfence |
+| Optimización de imágenes | Converter for Media (WebP) o similar |
+
+Fuera de WordPress: dar de alta o reclamar la ficha de **Google Business Profile** (Google Maps) con dirección, horarios, fotos y link a la web. Para un instituto local es lo que más consultas trae.
+
+### 3.5 Publicar en WordPress desde acá (opcional, más adelante)
+WordPress tiene una API que permite crear entradas y subir imágenes con una **contraseña de aplicación** (se genera en *Usuarios → Perfil*). Si más adelante querés que yo publique directo como borrador para que vos lo revises y apruebes, se configura esa credencial de forma segura en el entorno, sin pegarla en el chat. Mientras tanto, te entrego el contenido listo para pegar.
+
+---
 
 ## 4. Canva
 
-**Para qué:** que cualquier persona del equipo produzca piezas con la identidad del Instituto sin depender de un diseñador.
+### 4.1 Plantillas a diseñar
 
-Qué configurar:
-- **Plan**: verificar si el Instituto califica para *Canva for Education* (gratis para escuelas primarias/secundarias y docentes) o *Canva for Nonprofits* (gratis para ONG). Si no, *Canva Pro / Teams* (pago). El Brand Kit y la programación en redes requieren plan pago o uno de esos programas.
-- **Brand Kit**: logo (versiones color, blanco, negro), paleta, tipografías.
-- **Plantillas base**:
-  - Post feed Instagram: 1080 × 1350 (4:5)
-  - Historia / Reel: 1080 × 1920 (9:16)
-  - Banner web (hero): 1920 × 800 aprox.
-  - Imagen para compartir en WhatsApp / redes (Open Graph): 1200 × 630
-  - Flyer A4 para imprimir
-- **Carpetas**: `01 Marca` · `02 Plantillas` · `03 Instagram/AAAA-MM` · `04 Web` · `05 Impresos`.
-- **Planificador de contenido** de Canva o Meta Business Suite para programar publicaciones en Instagram.
+| Plantilla | Formato | Uso |
+|---|---|---|
+| **Calendario de cumpleaños del mes** | Post 1080×1350 + Historia 1080×1920 | Primer día hábil de cada mes |
+| **Cumpleaños individual** | Historia 1080×1920 (y opcional post 1080×1350) | El día del cumpleaños |
+| **Informativo general** | Post 1080×1350 | Inscripciones, feriados, fechas de examen, eventos |
+| **Informativo urgente** | Historia 1080×1920 | Suspensión de clases, cambios de último momento |
+| **Logro / certificación** | Post 1080×1350 | Alumnos que aprobaron exámenes internacionales |
+| **Imagen destacada para la web** | 1200×630 | Encabezado de cada novedad en WordPress |
 
-## 5. Web
+Todas con la misma base: logo, paleta, tipografías y algún detalle en inglés ("Happy Birthday!", "Important notice", "Congratulations!").
 
-**Para qué:** información oficial (quiénes somos, oferta, inscripciones, contacto) y galería/novedades.
+### 4.2 Cumpleaños con creación masiva (*Bulk Create*)
+Canva permite generar muchos diseños a partir de una planilla. Es una función de Canva Pro / Teams o de planes educativos: hay que confirmar qué plan tienen.
 
-### Secciones mínimas (MVP)
-1. **Inicio**: banner, propuesta breve, accesos rápidos.
-2. **Nosotros**: historia, equipo, misión.
-3. **Oferta / Cursos / Niveles**: una ficha por curso (descripción, duración, horarios, requisitos).
-4. **Inscripciones**: pasos, fechas, documentación, formulario o link.
-5. **Novedades + Galería**: imágenes institucionales (las mismas que salen de Canva / Instagram).
-6. **Contacto**: dirección + mapa, horarios, email, **botón de WhatsApp** (`https://wa.me/549XXXXXXXXXX`).
-7. **Preguntas frecuentes**: la misma base que usará el bot.
-8. **Política de privacidad**.
+1. Plantilla de cumpleaños individual con campos `{nombre}`, `{fecha}` y `{curso}`.
+2. Planilla del mes (CSV o Excel). Yo te la armo a partir de la lista que me pases.
+3. Canva genera una imagen por alumno en un paso.
 
-### Opciones técnicas
+**Planilla base** (`cumpleanos.csv`):
 
-| Opción | Pros | Contras | Costo |
-|---|---|---|---|
-| **A. React + Vite estático** (lo que ya sabemos usar en este repo) | Control total, reutilizamos conocimiento, hosting gratis | Cada cambio de texto pasa por código, salvo que sumemos un CMS | Hosting $0 (Netlify / Vercel / Cloudflare Pages) + dominio |
-| **B. Astro + CMS liviano (Decap CMS o similar)** | Muy rápido y bueno para SEO; panel web para que secretaría edite novedades y cursos sin tocar código | Algo nuevo para aprender | $0 + dominio |
-| **C. Constructor (Canva Sites, Wix, WordPress.com)** | Lo arma cualquiera, sin código | Menos control, plantillas genéricas, costo mensual, difícil de integrar con el bot | Plan mensual |
-
-**Recomendación:** **B** si el contenido lo van a actualizar personas no técnicas (lo más probable). **A** si el equipo técnico se encarga de todo y queremos ir rápido con lo conocido. En ambos casos el contenido (cursos, horarios, FAQ) vive en archivos `JSON`/`Markdown` dentro del repo, y **el bot lee ese mismo contenido**: una sola fuente de verdad.
-
-### Complementos
-- **Analítica**: Google Analytics 4 (gratis) o Plausible / Umami (más simples y respetuosos de la privacidad).
-- **SEO básico**: títulos y descripciones por página, `sitemap.xml`, imagen Open Graph, alta en Google Search Console.
-- **Imágenes**: exportar desde Canva y optimizar a WebP (ideal < 300 KB por imagen).
-- **Feed de Instagram en la web** (opcional): la API "Basic Display" de Instagram fue discontinuada en diciembre de 2024. Hoy se hace con la Instagram Graph API (requiere cuenta profesional) o con un widget de terceros. Alternativa más simple: publicar la misma imagen en "Novedades".
-
-## 6. Instagram
-
-- Convertir a **cuenta profesional** (tipo *Empresa*) y **vincularla a la Página de Facebook** dentro del Meta Business Portfolio.
-- **Bio**: qué es el Instituto, ubicación, link a la web (o a una página `/links` propia en la web en lugar de Linktree).
-- **Highlights**: Inscripciones · Cursos · Eventos · Ubicación · FAQ.
-- **Programación**: Meta Business Suite (gratis) o el planificador de Canva.
-- **Calendario editorial sugerido**: 2-3 posts por semana y historias frecuentes, con pilares de contenido (vida institucional, oferta académica, logros, fechas clave, inscripciones).
-- **Respuesta automática a mensajes directos**: Meta Business Suite permite respuestas automáticas y preguntas frecuentes en los DM, y puede derivar a WhatsApp.
-
-## 7. Bot de WhatsApp
-
-Es la pieza con más decisiones. Hay tres niveles, y conviene **avanzar por etapas**:
-
-### Nivel 1: WhatsApp Business App (gratis, inmediato)
-- Mensaje de bienvenida, mensaje de ausencia, respuestas rápidas, etiquetas, catálogo (sirve para mostrar cursos).
-- **No es un bot real**: no tiene menú con opciones ni lógica, pero cubre bastante al principio.
-
-### Nivel 2: Bot con plataforma no-code sobre la API oficial
-- Plataformas (BSP) como Botmaker, Wati, ManyChat, Respond.io, Twilio o 360dialog.
-- Menú: *1) Cursos y horarios · 2) Inscripciones · 3) Costos · 4) Ubicación · 5) Hablar con una persona*.
-- Bandeja compartida para que varias personas de secretaría atiendan el mismo número.
-- Costo: abono mensual de la plataforma + lo que cobra Meta por mensaje.
-
-### Nivel 3: Bot propio sobre WhatsApp Cloud API (Meta, directo)
-- Un servicio propio (Node.js) que recibe los mensajes por *webhook* y responde.
-- Usa el **mismo contenido de la web** (cursos, FAQ) y opcionalmente un modelo de IA para entender preguntas en lenguaje natural, siempre con derivación a una persona.
-- Hosting del servicio: Cloud Run, Render, Railway o funciones serverless (Vercel / Netlify / Cloudflare Workers).
-- Más flexible y barato a escala, pero requiere mantenimiento técnico.
-
-### Requisitos de la API oficial (niveles 2 y 3)
-- **Meta Business Portfolio verificado** (CUIT, documentación, web con datos que coincidan).
-- **Número de teléfono**: idealmente una línea dedicada del Instituto. Meta hoy permite en algunos casos usar el mismo número en la app y en la API ("coexistencia"); hay que confirmar disponibilidad y condiciones al momento de configurarlo.
-- **Plantillas de mensaje aprobadas por Meta** para escribirle primero a alguien (recordatorios, avisos). Responder dentro de las 24 h desde el último mensaje de la persona no requiere plantilla.
-- **Precios**: Meta cobra por mensaje de plantilla según la categoría (marketing, utilidad, autenticación) y el país; responder consultas que inicia la persona es gratis. Revisar la tabla vigente de Meta para Argentina antes de presupuestar.
-
-**No usar** librerías no oficiales (whatsapp-web.js, Baileys, etc.) para un número institucional: violan los términos de WhatsApp y el número puede ser bloqueado.
-
-### Flujo base del bot
-
-```mermaid
-flowchart TD
-    A[Mensaje entrante] --> B{¿Horario de atención?}
-    B -- Sí/No --> C[Saludo + menú]
-    C --> D[Cursos y horarios]
-    C --> E[Inscripciones]
-    C --> F[Costos]
-    C --> G[Ubicación y contacto]
-    C --> H[Hablar con una persona]
-    D & E & F & G --> I{¿Resolvió?}
-    I -- No --> H
-    H --> J[Notificación a secretaría<br/>o bandeja compartida]
+```csv
+nombre,fecha,curso,publicar_foto
+Sofía M.,03/01,Kids 2,no
+Juan P.,15/01,Teens 1,si
 ```
 
-## 8. Flujo de trabajo del contenido
+### 4.3 Cuidados con los datos de alumnos (muchos son menores)
+- Usar **nombre e inicial del apellido**, nunca nombre completo junto a la foto de un menor.
+- Publicar foto **solo con autorización escrita de uso de imagen** de madre, padre o tutor (columna `publicar_foto`). Sin autorización, el diseño va sin foto.
+- Recomendación: sumar la autorización de imagen a la **ficha de inscripción 2027**.
 
-1. Se define el tema en el **calendario editorial**.
-2. Se diseña en **Canva** con plantilla y Brand Kit.
-3. Se programa en **Instagram** (Canva o Meta Business Suite).
-4. Si es información relevante (inscripción, evento, nuevo curso), se carga también en la **web** (Novedades o ficha del curso).
-5. Si cambia un dato (horario, fecha, requisito), se actualiza **solo en el contenido central** y la web y el bot quedan sincronizados.
+### 4.4 ¿Puedo diseñar yo en Canva?
+Hoy no tengo acceso a la cuenta de Canva. Hay dos caminos:
+- **Vos diseñás** con las plantillas y yo te paso textos y planillas listas.
+- **Conectar Canva** como conector en claude.ai (si está disponible para tu cuenta). Con eso podría generar diseños a partir de las plantillas para que vos los revises.
 
-## 9. Aspectos legales y de cuidado
+---
 
-- **Ley 25.326 (Protección de Datos Personales)**: política de privacidad en la web; el bot y los formularios guardan datos personales (nombre, teléfono), así que hay que decir para qué se usan.
-- **Imágenes de alumnos**: obtener **autorización escrita de uso de imagen**, y de madres, padres o tutores en el caso de menores, antes de publicar en web o Instagram. Definir qué no se publica (nombres completos junto a fotos de menores, uniformes con datos, etc.).
-- **Derechos de imágenes y tipografías**: usar los recursos con licencia de Canva o fotos propias.
+## 5. Instagram
 
-## 10. Hoja de ruta propuesta
+**Flujo deseado:** me pasás imagen + texto → se publica.
 
-| Fase | Contenido | Resultado |
+### Opciones
+
+| Opción | Cómo funciona | Esfuerzo | Recomendado para |
+|---|---|---|---|
+| **A. Yo redacto, vos publicás** | Me pasás imagen e idea; te devuelvo el texto final con hashtags; lo publicás o programás en Meta Business Suite | Nulo, se puede empezar hoy | **Arrancar ya** |
+| **B. Publicación automática por API** | Con la API oficial de Instagram (Graph API), una cuenta profesional, una app de Meta y un token. La imagen tiene que estar en una URL pública: puede subirse a la biblioteca de medios de WordPress y publicarse desde ahí | Configuración técnica inicial | Cuando el volumen lo justifique |
+| **C. Automatización no-code** | Make o Zapier: subís la imagen a una carpeta de Drive con el texto y se publica sola | Media, con costo mensual | Si querés independencia total |
+
+### Configuración necesaria (para cualquier opción)
+- [ ] Cuenta de Instagram en modo **profesional** (Empresa → Educación).
+- [ ] Vinculada a una **Página de Facebook** del Instituto en el **Meta Business Portfolio**.
+- [ ] Bio: "Instituto de inglés · +25 años · Barranqueras, Chaco · Desde nivel 0 hasta exámenes internacionales" + link a la web.
+- [ ] Historias destacadas: Inscripciones · Cursos · Exámenes · Cumples · Ubicación.
+
+### Formato de pedido sugerido (para pasarme cada publicación)
+```
+Imagen: [adjunta]
+Tipo: post / historia / carrusel
+Idea: "Abrimos inscripciones 2027, cupos limitados"
+Fecha de publicación: 15/02
+Llamado a la acción: escribir por WhatsApp
+```
+
+---
+
+## 6. Bot de WhatsApp
+
+### 6.1 Enfoque: separado primero, conectado después
+
+```mermaid
+flowchart LR
+    E1["Etapa 1<br/>Base de conocimiento<br/>+ WhatsApp Business App"] --> E2["Etapa 2<br/>Bot con menú<br/>(API oficial)"] --> E3["Etapa 3<br/>Bot con IA<br/>conectado a la web"]
+```
+
+| Etapa | Qué es | Requisitos | Costo |
+|---|---|---|---|
+| **1. Base + respuestas rápidas** | Armamos la base de conocimiento (horarios, fechas, importes, direcciones). En la app WhatsApp Business se cargan el mensaje de bienvenida, el de ausencia y respuestas rápidas (`/horarios`, `/cuotas`, `/direccion`) | Celular con WhatsApp Business | $0 |
+| **2. Bot con menú** | Menú automático: *1) Cursos y horarios · 2) Cuotas e inscripción · 3) Exámenes internacionales · 4) Dirección · 5) Hablar con secretaría* | API oficial de WhatsApp vía plataforma (Botmaker, Wati, ManyChat…) o desarrollo propio; verificación del negocio en Meta | Abono de la plataforma + mensajes de Meta |
+| **3. Bot con IA** | Entiende preguntas en lenguaje libre ("¿mi hijo de 8 años en qué curso entra?") y responde **solo** con la base de conocimiento; si no sabe, deriva a secretaría | Etapa 2 + servicio propio con un modelo de IA | Uso de la API de IA (bajo para este volumen) |
+
+### 6.2 Qué significa que el bot "aprenda más"
+El bot no aprende solo. "Aprender" significa:
+1. **Ampliar la base de conocimiento**: sumar datos nuevos o conectarla a la web para que tome novedades y páginas automáticamente.
+2. **Revisar las preguntas sin respuesta**: el bot registra lo que no supo contestar; cada tanto lo revisamos y agregamos la respuesta a la base.
+
+Así se mantiene el control: el bot nunca inventa importes ni fechas.
+
+### 6.3 Reglas importantes
+- **Importes con fecha de vigencia**: en Argentina las cuotas cambian seguido. Cada importe lleva "vigente desde" y alguien responsable de actualizarlo.
+- **Siempre una salida a una persona** ("Hablar con secretaría").
+- **Número**: idealmente una línea dedicada del Instituto. Si en la etapa 2 se quiere usar el mismo número de hoy, verificar si Meta permite usarlo a la vez en la app y en la API para ese número.
+- **Nada de herramientas no oficiales** (whatsapp-web.js, Baileys, etc.): WhatsApp puede bloquear el número.
+- **Privacidad (Ley 25.326)**: el bot guarda teléfonos y consultas, así que se informa en la política de privacidad.
+
+### 6.4 Plantilla de la base de conocimiento
+Este archivo es el corazón del bot y lo podemos empezar a completar ya. Sirve igual para las respuestas rápidas de la etapa 1.
+
+```markdown
+# Base de conocimiento: Instituto Ofi
+Última actualización: __/__/____ · Responsable: ________
+
+## Institución
+- Nombre: Instituto Ofi
+- Trayectoria: más de 25 años
+- Dirección: ________, Barranqueras, Chaco
+- Cómo llegar / referencias: ________
+- Google Maps: ________
+- Teléfono / WhatsApp: ________
+- Email: ________
+- Web: ________
+- Instagram: @________
+
+## Horarios de secretaría
+- Lunes a viernes: __:__ a __:__
+- Sábados: ________
+
+## Ciclo lectivo 2027
+- Inscripciones: desde __/__ hasta __/__
+- Inicio de clases: __/__
+- Receso de invierno: __/__ al __/__
+- Fin de clases: __/__
+
+## Cursos
+| Curso | Edad / perfil | Días y horarios | Duración clase |
+|---|---|---|---|
+| Kids 1 | 6-7 años | ________ | ________ |
+| ... | | | |
+| Adultos inicial (nivel 0) | +18 | ________ | ________ |
+
+## Exámenes internacionales
+| Examen | Nivel | Edad sugerida | Fecha de examen | Fecha límite de inscripción | Arancel |
+|---|---|---|---|---|---|
+| ________ | | | | | |
+
+## Importes (vigentes desde __/__/____)
+- Matrícula: $________
+- Cuota mensual por curso: ________
+- Descuentos (hermanos, pago anticipado, etc.): ________
+- Medios de pago: ________
+- Vencimiento de cuota / recargo: ________
+
+## Inscripción
+- Requisitos y documentación: ________
+- Pasos: ________
+- ¿Hay prueba de nivel? ________
+
+## Preguntas frecuentes
+- ¿Desde qué edad pueden empezar? ________
+- ¿Qué pasa si falto a una clase? ________
+- ¿Dan certificado? ________
+- ¿Hay clases particulares? ________
+- ¿Puedo empezar a mitad de año? ________
+
+## Derivación a secretaría
+- Mensaje: "Te comunico con secretaría, te responden en el horario de atención."
+```
+
+---
+
+## 7. Calendario de contenido sugerido
+
+| Momento | Contenido |
+|---|---|
+| **Cada mes (día 1)** | Calendario de cumpleaños del mes |
+| **Cada día con cumpleaños** | Historia individual |
+| **Diciembre – febrero** | Inscripciones abiertas, cursos para cada edad, nivel 0 para adultos |
+| **Marzo** | Inicio de clases, bienvenida |
+| **Según fechas de examen** | Inscripción a exámenes internacionales, preparación, resultados y felicitaciones |
+| **Fechas especiales** | Día del Maestro (11/09), Día del Estudiante (21/09), Halloween y Thanksgiving como contenido cultural en inglés |
+| **Cierre de año** | Acto o entrega de certificados, galería |
+| **Todo el año** | Tips de inglés ("Word of the week"), testimonios, la historia de los 25+ años |
+
+Cada publicación informativa importante va también a **Novedades** en la web.
+
+---
+
+## 8. Hoja de ruta
+
+| Paso | Tarea | Depende de |
 |---|---|---|
-| **0. Fundamentos** | Dominio, email, gestor de contraseñas, Meta Business Portfolio, Página de Facebook, relevar marca | Cuentas a nombre del Instituto |
-| **1. Marca + Instagram** | Canva (plan + Brand Kit + plantillas), Instagram profesional, calendario editorial | Publicando con identidad consistente |
-| **2. Web MVP** | Secciones mínimas, contenido central (cursos/FAQ), deploy, Analytics, Search Console, Google Business Profile | Web online con dominio propio |
-| **3. WhatsApp nivel 1** | WhatsApp Business App con bienvenida, ausencia y respuestas rápidas; botón en la web y link en Instagram | Atención ordenada sin desarrollo |
-| **4. Bot (nivel 2 o 3)** | Verificación de Meta, elección de plataforma o desarrollo propio, menú + derivación | Bot respondiendo FAQ 24/7 |
-| **5. Mejoras** | IA en el bot, formulario de inscripción conectado, métricas, feed de IG en la web | Optimización |
+| **1** | Completar la base de conocimiento (sección 6.4) | Datos del Instituto |
+| **2** | Cargar respuestas rápidas y bienvenida en WhatsApp Business | Paso 1 |
+| **3** | Definir identidad (logo, colores, tipografías) | Logo actual |
+| **4** | Plantillas de Canva: cumpleaños mensual, individual e informativo | Paso 3 |
+| **5** | Instagram profesional + Página de Facebook + Meta Business Portfolio | Accesos |
+| **6** | Diseño de la web en WordPress: mapa del sitio, páginas y contenido | Paso 3 + datos del paso 1 |
+| **7** | Google Business Profile | Dirección y horarios |
+| **8** | Evaluar publicación automática en Instagram (opción B o C) | Paso 5 |
+| **9** | Bot etapa 2 (menú) | Verificación de Meta |
+| **10** | Bot etapa 3 (IA + conexión con la web) | Paso 9 |
 
-Las fases 1, 2 y 3 pueden avanzar en paralelo una vez cerrada la fase 0.
+Los pasos 1-2, 3-4 y 5 pueden avanzar en paralelo.
 
-## 11. Qué necesitamos reunir (checklist de insumos)
+---
 
-- [ ] Logo en buena calidad (idealmente vectorial: SVG / AI / PDF) y, si existe, manual de marca
-- [ ] Colores y tipografías institucionales
-- [ ] Textos: historia, misión, oferta (cursos/niveles), horarios, requisitos de inscripción, costos (si se publican)
-- [ ] Lista de las 15-20 preguntas más frecuentes que hoy llegan por WhatsApp o teléfono (es la base del bot)
-- [ ] Fotos institucionales con autorización de uso
-- [ ] Datos legales: razón social, CUIT, domicilio (para dominio y verificación de Meta)
-- [ ] Número de teléfono que se usará para WhatsApp
-- [ ] Accesos actuales: ¿ya existe Instagram, Facebook, dominio o email?
-- [ ] Responsables: quién diseña, quién publica, quién atiende WhatsApp, quién mantiene la web
+## 9. Lo que necesito de vos
 
-## 12. Preguntas abiertas para decidir
-
-1. ¿Qué tipo de institución es el Instituto Ofi (nivel educativo, cursos, terciario, ONG)? Define si accedemos a Canva for Education / Nonprofits, Workspace for Education y dominio `.edu.ar`.
-2. ¿Ya existen cuentas (Instagram, Facebook, dominio, email)? ¿A nombre de quién están?
-3. ¿Quién va a actualizar la web: el equipo técnico o personal administrativo? Define la opción A o B.
-4. ¿Cuántas consultas por WhatsApp llegan por día y cuántas personas las atienden? Define el nivel de bot.
-5. ¿Presupuesto mensual disponible para herramientas (Canva, plataforma de bot, mensajes de Meta)?
-6. ¿Dónde vive el código? Este repositorio tiene un proyecto anterior (tienda de consolas del curso de React); propongo **crear un repositorio nuevo** para la web del Instituto (p. ej. `instituto-ofi-web`) y dejar este documento como punto de partida.
+- [ ] **Web**: ¿WordPress.com o autoalojado? Acceso de lectura o capturas del sitio actual.
+- [ ] **Marca**: logo en la mejor calidad disponible (ideal SVG o PNG con fondo transparente) y colores actuales.
+- [ ] **Cursos**: lista de cursos y niveles con edades y horarios.
+- [ ] **Exámenes**: cuáles preparan (Cambridge, Trinity, TOEFL, IELTS…) y en qué fechas se rinden.
+- [ ] **Importes 2027**: matrícula, cuotas, aranceles de examen y medios de pago.
+- [ ] **Dirección y horarios** de secretaría.
+- [ ] **Cumpleaños**: lista de alumnos con fecha y curso, y quién tiene autorización de imagen.
+- [ ] **Canva**: ¿qué plan tienen? (gratis, Pro, Teams)
+- [ ] **Instagram**: usuario actual y si ya es cuenta profesional.
+- [ ] **WhatsApp**: ¿el número actual ya usa WhatsApp Business?
+- [ ] **Las 10-15 preguntas que más se repiten** hoy por WhatsApp.
