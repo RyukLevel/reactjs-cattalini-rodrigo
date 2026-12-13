@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('OFI_VERSION', '2.0.0');
+define('OFI_VERSION', '2.0.2');
 
 function ofi_fonts_url() {
     return 'https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap';
@@ -42,7 +42,7 @@ add_action('after_setup_theme', 'ofi_setup');
  * ---------------------------------------------------------------------- */
 function ofi_assets() {
     wp_enqueue_style('ofi-fonts', ofi_fonts_url(), [], null);
-    wp_enqueue_style('ofi-style', get_stylesheet_uri(), ['ofi-fonts'], OFI_VERSION);
+    wp_enqueue_style('ofi-style', get_stylesheet_uri(), ['ofi-fonts'], OFI_VERSION . '.' . filemtime(get_stylesheet_directory() . '/style.css'));
     wp_add_inline_style('ofi-style', ofi_custom_css());
     wp_enqueue_script('ofi-main', get_template_directory_uri() . '/assets/main.js', [], OFI_VERSION, true);
 

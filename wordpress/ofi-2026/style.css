@@ -3,7 +3,7 @@ Theme Name: OFI 2026
 Theme URI: https://ourfuture.com.ar
 Author: Our Future Institute
 Description: Tema de Our Future Institute (Barranqueras, Chaco). Inicio editable con bloques, datos del instituto en Apariencia → Personalizar.
-Version: 2.0.1
+Version: 2.0.2
 Requires at least: 6.6
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -158,44 +158,74 @@ h3 { font-size: 23px; }
 /* Secciones */
 .ofi-section > h2 { max-width: 720px; }
 .ofi-section > * { margin-top: 0; }
-.ofi-cards {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
-  margin-top: 32px;
+/* Tarjetas de cursos.
+   Los selectores llevan ".ofi-blocks" y !important en lo estructural porque
+   WordPress agrega sus propios estilos de diseño a los bloques "Grupo"
+   (flex, márgenes automáticos) que si no desarman la grilla. */
+.ofi-blocks .ofi-cards {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 18px !important;
+  margin: 32px 0 0 !important;
+  max-width: none !important;
+  padding: 0;
 }
-.ofi-card {
-  background: var(--ofi-surface); border-radius: var(--ofi-radius);
-  padding: 26px; display: flex; flex-direction: column; gap: 10px;
+.ofi-blocks .ofi-cards > *,
+.ofi-blocks .ofi-about > * {
+  margin: 0 !important;
+  max-width: none !important;
+  width: auto !important;
+  flex: initial !important;
 }
-.ofi-card > * { margin: 0; }
+.ofi-blocks .ofi-card {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  height: 100%;
+  padding: 28px 26px 30px;
+  background: var(--ofi-surface);
+  border: 1px solid var(--ofi-line);
+  border-radius: var(--ofi-radius);
+  transition: background-color .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.ofi-blocks .ofi-card > * { margin: 0 !important; max-width: none !important; }
 .ofi-card::before {
-  content: ""; width: 48px; height: 48px; margin-bottom: 6px;
+  content: ""; flex: none; width: 56px; height: 56px; margin-bottom: 8px;
   background: url("assets/icons/check.svg") center / contain no-repeat;
 }
 .ofi-card--kids::before { background-image: url("assets/icons/kids.svg"); }
 .ofi-card--teens::before { background-image: url("assets/icons/teens.svg"); }
 .ofi-card--adults::before { background-image: url("assets/icons/adults.svg"); }
 .ofi-card--exams::before { background-image: url("assets/icons/exams.svg"); }
-.ofi-card .ofi-tag { align-self: flex-start; }
-.ofi-card h3 { font-size: 23px; }
-.ofi-card p:not(.ofi-tag) { font-size: 15px; line-height: 1.55; color: var(--ofi-muted); }
+.ofi-card .ofi-tag { white-space: nowrap; }
+.ofi-card h3 { font-size: 23px; line-height: 1.15; transition: color .25s ease; }
+.ofi-card p:not(.ofi-tag) { font-size: 15px; line-height: 1.55; color: var(--ofi-muted); transition: color .25s ease; }
 
-/* WordPress agrega márgenes automáticos a los hijos de los grupos
-   (diseño "flow"/"constrained"); en las grillas se anulan para que
-   todas las tarjetas queden del mismo ancho y alineadas arriba. */
-.ofi-cards > *,
-.ofi-about > * {
-  margin: 0 !important;
-  max-width: none !important;
-  width: auto;
+/* Al pasar el mouse: la tarjeta toma el azul del escudo */
+.ofi-blocks .ofi-card:hover,
+.ofi-blocks .ofi-card:focus-within {
+  background: var(--ofi-blue);
+  border-color: var(--ofi-blue);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(20, 48, 60, 0.18);
 }
-.ofi-card > *,
-.ofi-hero > *,
-.ofi-cta > * { margin-left: 0 !important; margin-right: 0 !important; }
-.ofi-card > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+.ofi-card:hover h3,
+.ofi-card:focus-within h3 { color: var(--ofi-white); }
+.ofi-card:hover p:not(.ofi-tag),
+.ofi-card:focus-within p:not(.ofi-tag) { color: var(--ofi-soft); }
+.ofi-card a { color: inherit; }
+
+.ofi-blocks .ofi-hero > *,
+.ofi-blocks .ofi-cta > * { margin-left: 0 !important; margin-right: 0 !important; }
 
 /* Nosotros */
-.ofi-about {
-  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center;
+.ofi-blocks .ofi-about {
+  display: grid !important; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) !important;
+  gap: clamp(32px, 6vw, 80px) !important; align-items: center !important;
 }
 .ofi-about__text > * { margin-top: 0; }
 .ofi-about .ofi-lead { margin-bottom: 0; }
@@ -310,8 +340,8 @@ h3 { font-size: 23px; }
 .ofi-whatsapp-float:hover { color: var(--ofi-on-accent); transform: translateY(-2px); }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1080px) {
-  .ofi-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1100px) {
+  .ofi-blocks .ofi-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .ofi-menu a { padding: 9px 12px; }
 }
 
@@ -326,7 +356,7 @@ h3 { font-size: 23px; }
   .ofi-nav.is-open { display: flex; }
   .ofi-menu { flex-direction: column; border-radius: 16px; }
   .ofi-menu a { padding: 12px 16px; }
-  .ofi-about,
+  .ofi-blocks .ofi-about { grid-template-columns: minmax(0, 1fr) !important; }
   .ofi-contact__grid,
   .ofi-footer__grid { grid-template-columns: minmax(0, 1fr); }
   .ofi-latest,
@@ -338,7 +368,7 @@ h3 { font-size: 23px; }
   body { font-size: 16px; }
   .ofi-brand__word { font-size: 22px; }
   .ofi-brand__shield { width: 40px; }
-  .ofi-cards,
+  .ofi-blocks .ofi-cards { grid-template-columns: minmax(0, 1fr) !important; }
   .ofi-latest,
   .ofi-blocks .wp-block-latest-posts,
   .ofi-post-grid { grid-template-columns: minmax(0, 1fr); }
@@ -349,5 +379,7 @@ h3 { font-size: 23px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .ofi-blocks .ofi-card { transition: none; }
+  .ofi-blocks .ofi-card:hover { transform: none; }
   .ofi-btn, .ofi-blocks .wp-block-button__link { transition: none; }
 }
