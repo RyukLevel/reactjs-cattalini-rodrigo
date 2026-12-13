@@ -1,13 +1,13 @@
 # Instituto Ofi: plan de arquitectura digital
 
-> **Borrador v0.2** · 07/12/2026
+> **Borrador v0.3** · 13/12/2026
 > Instituto de inglés en Barranqueras, Chaco, con más de 25 años de trayectoria. Prepara alumnos desde el nivel inicial (nivel 0) hasta exámenes internacionales.
 
 ## 1. Resumen
 
 | Canal | Qué hacemos | Herramienta | Quién publica |
 |---|---|---|---|
-| **Web** | Diseño del sitio e información institucional | WordPress (dominio ya existente) | Vos, o me pedís contenido listo para publicar |
+| **Web** | Diseño del sitio e información institucional | WordPress en Hostinger (dominio ya existente) | Vos, o me pedís contenido listo para publicar |
 | **Canva** | Calendario de cumpleaños del mes, cumpleaños individuales y publicaciones informativas | Canva + planilla de cumpleaños | Vos (o yo, si se conecta Canva) |
 | **Instagram** | Me pasás imagen + idea de texto y se publica | Instagram profesional + Meta Business Suite | Ver opciones en la sección 5 |
 | **Bot WhatsApp** | Responde horarios, fechas, importes, direcciones, etc. | Base de conocimiento propia + WhatsApp | Separado de todo al principio |
@@ -41,9 +41,18 @@ El bot arranca **aislado**, con su propia base de conocimiento. La línea puntea
 
 ## 3. Web (WordPress)
 
-### 3.1 Datos que necesito confirmar
-- ¿Es **WordPress.com** (alojado por WordPress) o **WordPress autoalojado** (en un hosting propio)? Esto cambia qué plugins se pueden instalar.
-- ¿Qué tema usa hoy? ¿Hay algo publicado que haya que conservar?
+### 3.1 Situación actual: WordPress autoalojado en Hostinger
+Al ser un WordPress instalado en un hosting propio (Hostinger), **se pueden instalar temas y plugins sin restricciones**. Se administra desde el panel de Hostinger (**hPanel**) y desde el escritorio de WordPress (`tudominio/wp-admin`).
+
+**Antes de tocar el diseño, revisar en hPanel:**
+- [ ] **Copia de seguridad**: descargar o generar un backup completo (archivos + base de datos) antes de cambiar el tema. Ver qué frecuencia de backups automáticos incluye el plan.
+- [ ] **SSL (https)** activo en el dominio.
+- [ ] **Versión de PHP** actualizada (8.1 o superior) y WordPress, tema y plugins al día.
+- [ ] **Entorno de pruebas (staging)**: si el plan lo incluye, rediseñar ahí y publicar cuando esté listo, sin que la web real quede "en obra". Si no lo incluye, usar un plugin de modo mantenimiento mientras se trabaja.
+- [ ] **Correo con el dominio**: ver si el plan incluye cuentas de email (`info@` / `secretaria@`). Sirven para la web, para Canva y para verificar el negocio en Meta (WhatsApp e Instagram).
+- [ ] **Usuarios de WordPress**: que haya un usuario administrador a nombre del Instituto y, si alguien más carga contenido, con rol *Editor* (no administrador).
+
+**Datos que me faltan:** qué tema usa hoy y si hay páginas o contenido publicado que haya que conservar. Con la URL del sitio puedo revisar lo que se ve públicamente.
 
 ### 3.2 Mapa del sitio propuesto
 
@@ -73,7 +82,7 @@ El bot arranca **aislado**, con su propia base de conocimiento. La línea puntea
 - **Tema sugerido**: un tema de bloques liviano y flexible (Twenty Twenty-Five, Kadence o Astra), editable desde el editor visual de WordPress.
 - **Mobile primero**: la mayoría del tráfico va a llegar desde Instagram y WhatsApp, en el celular.
 
-### 3.4 Plugins recomendados (si es WordPress autoalojado o un plan que los permita)
+### 3.4 Plugins recomendados
 
 | Función | Opción |
 |---|---|
@@ -83,12 +92,16 @@ El bot arranca **aislado**, con su propia base de conocimiento. La línea puntea
 | Estadísticas | Site Kit by Google (Analytics + Search Console) |
 | Copias de seguridad | UpdraftPlus |
 | Seguridad | Wordfence |
-| Optimización de imágenes | Converter for Media (WebP) o similar |
+| Velocidad / caché | LiteSpeed Cache (Hostinger usa servidores LiteSpeed; suele venir instalado) |
+| Optimización de imágenes | La función de imágenes de LiteSpeed Cache (WebP) o Converter for Media |
+| Modo mantenimiento (mientras se rediseña) | LightStart / WP Maintenance Mode |
+
+Hostinger suele instalar sus propios plugins de ayuda. No hacen falta para este plan; se pueden dejar o desactivar. **Menos plugins = web más rápida y segura:** instalar solo los de esta lista y mantenerlos actualizados.
 
 Fuera de WordPress: dar de alta o reclamar la ficha de **Google Business Profile** (Google Maps) con dirección, horarios, fotos y link a la web. Para un instituto local es lo que más consultas trae.
 
 ### 3.5 Publicar en WordPress desde acá (opcional, más adelante)
-WordPress tiene una API que permite crear entradas y subir imágenes con una **contraseña de aplicación** (se genera en *Usuarios → Perfil*). Si más adelante querés que yo publique directo como borrador para que vos lo revises y apruebes, se configura esa credencial de forma segura en el entorno, sin pegarla en el chat. Mientras tanto, te entrego el contenido listo para pegar.
+WordPress tiene una API que permite crear entradas y subir imágenes con una **contraseña de aplicación** (se genera en *Usuarios → Perfil*; en Hostinger funciona porque el sitio es autoalojado y tiene https). Lo ideal es crear un usuario aparte con rol *Autor* o *Editor* solo para esto, así se puede revocar sin afectar tu cuenta. Si más adelante querés que yo publique directo como borrador para que vos lo revises y apruebes, se configura esa credencial de forma segura en el entorno, sin pegarla en el chat. Mientras tanto, te entrego el contenido listo para pegar.
 
 ---
 
@@ -295,7 +308,7 @@ Los pasos 1-2, 3-4 y 5 pueden avanzar en paralelo.
 
 ## 9. Lo que necesito de vos
 
-- [ ] **Web**: ¿WordPress.com o autoalojado? Acceso de lectura o capturas del sitio actual.
+- [ ] **Web**: URL del sitio, tema actual y qué contenido hay que conservar. Plan de Hostinger contratado (para saber si incluye staging, backups y correo).
 - [ ] **Marca**: logo en la mejor calidad disponible (ideal SVG o PNG con fondo transparente) y colores actuales.
 - [ ] **Cursos**: lista de cursos y niveles con edades y horarios.
 - [ ] **Exámenes**: cuáles preparan (Cambridge, Trinity, TOEFL, IELTS…) y en qué fechas se rinden.
