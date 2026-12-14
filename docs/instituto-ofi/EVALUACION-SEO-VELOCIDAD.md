@@ -22,7 +22,7 @@ Fecha: 14/12/2026 · Tema OFI 2026 v2.1.0 · Medido con Lighthouse 12 sobre el s
 - Sin errores en consola.
 
 ### Pendiente (desde el panel)
-- **Activar caché del navegador en LiteSpeed Cache** (Caché → Navegador → 1 año). Hoy los archivos se guardan 7 días.
+- Caché del navegador de LiteSpeed: ya está activa con 1 año (verificado: los archivos responden `max-age=31557600`).
 - Al publicar el sitio, LiteSpeed empieza a cachear páginas: la respuesta del servidor bajará de ~500 ms.
 - Imágenes destacadas de las novedades: subirlas en JPG/WebP de ~1200 px (hoy "Inscripciones 2027" usa Escudo.png).
 
