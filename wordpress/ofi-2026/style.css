@@ -3,12 +3,29 @@ Theme Name: OFI 2026
 Theme URI: https://ourfuture.com.ar
 Author: Our Future Institute
 Description: Tema de Our Future Institute (Barranqueras, Chaco). Inicio editable con bloques, datos del instituto en Apariencia → Personalizar.
-Version: 2.0.3
+Version: 2.1.0
 Requires at least: 6.6
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 Text Domain: ofi
 */
+
+/* ---------- Tipografías (servidas desde el propio sitio) ---------- */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+}
+/* Outfit solo se usa en la marca "our future.", por eso el archivo trae solo esas letras. */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/outfit-marca.woff2") format("woff2");
+}
 
 /* ---------- Colores y medidas ---------- */
 :root {
@@ -107,9 +124,10 @@ h3 { font-size: 23px; }
 
 .ofi-nav { display: flex; align-items: center; gap: 16px; }
 .ofi-menu { list-style: none; margin: 0; padding: 6px; display: flex; gap: 4px; background: var(--ofi-surface); border-radius: 999px; }
-.ofi-menu a { display: block; padding: 9px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--ofi-ink); text-decoration: none; }
-.ofi-menu a:hover,
+.ofi-menu a { display: block; padding: 9px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--ofi-ink); text-decoration: none; transition: background-color .2s ease, color .2s ease; }
 .ofi-menu .current-menu-item > a { background: var(--ofi-white); color: var(--ofi-blue); }
+.ofi-menu a:hover,
+.ofi-menu a:focus-visible { background: var(--ofi-accent); color: var(--ofi-on-accent); }
 
 .ofi-menu-toggle { display: none; width: 48px; height: 48px; border: 0; border-radius: 14px; background: var(--ofi-surface); cursor: pointer; padding: 14px 13px; flex-direction: column; justify-content: space-between; }
 .ofi-menu-toggle span[aria-hidden] { display: block; height: 2px; width: 100%; background: var(--ofi-ink); border-radius: 2px; }
@@ -253,15 +271,22 @@ h3 { font-size: 23px; }
 .ofi-blocks .wp-block-latest-posts__post-title:hover { color: var(--ofi-blue); }
 .ofi-blocks .wp-block-latest-posts__post-date { display: block; padding: 0 22px 22px; font-size: 14px; color: var(--ofi-muted); }
 
-/* Llamado final */
+/* Llamado final: misma estética que la portada */
 .ofi-cta {
-  background: var(--ofi-tint); border-radius: var(--ofi-radius-lg);
+  background: var(--ofi-blue); color: var(--ofi-white); border-radius: var(--ofi-radius-lg);
   padding: clamp(36px, 5vw, 56px); text-align: center;
   display: flex; flex-direction: column; align-items: center;
 }
 .ofi-cta > * { margin: 0; }
 .ofi-cta > * + * { margin-top: 14px; }
-.ofi-cta p { color: var(--ofi-muted); font-size: 18px; }
+.ofi-cta h2 { color: var(--ofi-white); }
+.ofi-cta h2 strong { color: var(--ofi-accent); font-weight: inherit; }
+.ofi-cta p { color: var(--ofi-soft); font-size: 18px; max-width: 640px; }
+.ofi-cta .wp-block-button.is-style-outline .wp-block-button__link { background: transparent; color: var(--ofi-white); border-color: var(--ofi-white); }
+.ofi-cta .wp-block-button.is-style-outline .wp-block-button__link:hover { background: var(--ofi-white); color: var(--ofi-blue); }
+.ofi-hero-celeste .ofi-cta { background: var(--ofi-tint); color: var(--ofi-ink); }
+.ofi-hero-celeste .ofi-cta h2 { color: var(--ofi-ink); }
+.ofi-hero-celeste .ofi-cta p { color: var(--ofi-muted); }
 .ofi-cta .wp-block-buttons { justify-content: center; margin-top: 22px; }
 .ofi-cta .wp-block-button__link { background: var(--ofi-accent); color: var(--ofi-on-accent); }
 .ofi-cta .wp-block-button__link:hover { background: var(--ofi-accent); color: var(--ofi-on-accent); filter: brightness(0.96); }
@@ -326,8 +351,10 @@ h3 { font-size: 23px; }
 .ofi-footer__brand p { max-width: 380px; font-size: 15px; margin: 16px 0 20px; }
 .ofi-footer h2 { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ofi-white); font-weight: 700; margin-bottom: 16px; }
 .ofi-footer__menu { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.ofi-footer a { color: #C9D6DC; text-decoration: none; }
-.ofi-footer a:hover { color: var(--ofi-white); }
+.ofi-footer a { color: #C9D6DC; text-decoration: none; transition: color .2s ease, background-color .2s ease; }
+.ofi-footer a:hover,
+.ofi-footer a:focus-visible { color: var(--ofi-accent); }
+.ofi-footer .ofi-brand:hover .ofi-brand__word { color: var(--ofi-accent); }
 .ofi-social { display: flex; gap: 10px; }
 .ofi-social a { width: 44px; height: 44px; border-radius: 14px; background: rgba(255, 255, 255, 0.08); display: inline-flex; align-items: center; justify-content: center; color: var(--ofi-white); }
 .ofi-social a:hover { background: var(--ofi-accent); color: var(--ofi-on-accent); }

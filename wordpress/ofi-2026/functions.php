@@ -11,11 +11,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('OFI_VERSION', '2.0.2');
-
-function ofi_fonts_url() {
-    return 'https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap';
-}
+define('OFI_VERSION', '2.1.0');
 
 /* -------------------------------------------------------------------------
  * Configuración del tema
@@ -28,7 +24,7 @@ function ofi_setup() {
     add_theme_support('align-wide');
     add_theme_support('html5', ['search-form', 'gallery', 'caption', 'style', 'script', 'navigation-widgets']);
     add_theme_support('editor-styles');
-    add_editor_style(['style.css', ofi_fonts_url()]);
+    add_editor_style('style.css');
 
     register_nav_menus([
         'principal' => 'Menú principal (encabezado)',
@@ -41,8 +37,7 @@ add_action('after_setup_theme', 'ofi_setup');
  * Estilos y scripts
  * ---------------------------------------------------------------------- */
 function ofi_assets() {
-    wp_enqueue_style('ofi-fonts', ofi_fonts_url(), [], null);
-    wp_enqueue_style('ofi-style', get_stylesheet_uri(), ['ofi-fonts'], OFI_VERSION . '.' . filemtime(get_stylesheet_directory() . '/style.css'));
+    wp_enqueue_style('ofi-style', get_stylesheet_uri(), [], OFI_VERSION . '.' . filemtime(get_stylesheet_directory() . '/style.css'));
     wp_add_inline_style('ofi-style', ofi_custom_css());
     wp_enqueue_script('ofi-main', get_template_directory_uri() . '/assets/main.js', [], OFI_VERSION, true);
 
@@ -72,6 +67,35 @@ function ofi_assets() {
     }
 }
 add_action('wp_enqueue_scripts', 'ofi_assets');
+
+/** Precarga de la tipografía principal: el texto aparece antes y sin saltos. */
+function ofi_preload_fonts() {
+    $base = get_template_directory_uri() . '/assets/fonts/';
+    echo '<link rel="preload" href="' . esc_url($base . 'plus-jakarta-sans-latin.woff2') . '" as="font" type="font/woff2" crossorigin>' . "\n";
+    echo '<link rel="preload" href="' . esc_url($base . 'outfit-marca.woff2') . '" as="font" type="font/woff2" crossorigin>' . "\n";
+}
+add_action('wp_head', 'ofi_preload_fonts', 1);
+
+/* -------------------------------------------------------------------------
+ * Velocidad: se quita lo que WordPress carga y este sitio no usa
+ * ---------------------------------------------------------------------- */
+function ofi_cleanup_head() {
+    remove_action('wp_head', 'print_emoji_detection_script', 7);
+    remove_action('wp_print_styles', 'print_emoji_styles');
+    remove_action('admin_print_scripts', 'print_emoji_detection_script');
+    remove_action('admin_print_styles', 'print_emoji_styles');
+    remove_filter('the_content_feed', 'wp_staticize_emoji');
+    remove_filter('comment_text_rss', 'wp_staticize_emoji');
+    remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
+    remove_action('wp_enqueue_scripts', 'wp_enqueue_emoji_styles');
+    remove_action('wp_head', 'wp_generator');
+    remove_action('wp_head', 'wlwmanifest_link');
+    remove_action('wp_head', 'rsd_link');
+    remove_action('wp_head', 'wp_shortlink_wp_head');
+    remove_action('wp_head', 'wp_oembed_add_discovery_links');
+}
+add_action('init', 'ofi_cleanup_head');
+add_filter('emoji_svg_url', '__return_false');
 
 /** Variables de color elegidas en el Personalizador. */
 function ofi_custom_css() {
@@ -133,6 +157,7 @@ function ofi_customize_register($wp_customize) {
         'horarios'         => ['Horarios de atención', 'Una línea por renglón.', 'textarea', 'sanitize_textarea_field'],
         'instagram'        => ['Instagram (link completo)', 'https://www.instagram.com/...', 'url', 'esc_url_raw'],
         'facebook'         => ['Facebook (link completo)', 'https://www.facebook.com/...', 'url', 'esc_url_raw'],
+        'seo_descripcion'  => ['Descripción para Google y redes', 'Texto de 140 a 160 caracteres que aparece debajo del título en Google y al compartir el link. Si queda vacío se usa un texto por defecto.', 'textarea', 'sanitize_textarea_field'],
     ];
 
     foreach ($fields as $key => $field) {
@@ -236,6 +261,131 @@ function ofi_icon($name) {
     }
     return '<svg class="ofi-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $icons[$name] . '</svg>';
 }
+
+/* -------------------------------------------------------------------------
+ * SEO: descripción, vista previa al compartir (Open Graph), datos
+ * estructurados del instituto e ícono. Si se instala un plugin de SEO
+ * (Yoast, Rank Math, All in One SEO, SEOPress) el tema le deja el lugar.
+ * ---------------------------------------------------------------------- */
+function ofi_seo_plugin_active() {
+    return defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || defined('AIOSEO_VERSION') || defined('SEOPRESS_VERSION');
+}
+
+function ofi_default_description() {
+    return 'Instituto de inglés en Barranqueras, Chaco, con más de 20 años de trayectoria. Cursos para niños, adolescentes y adultos, desde el nivel 0 hasta exámenes internacionales.';
+}
+
+function ofi_meta_description() {
+    if (is_singular() && !is_front_page()) {
+        $post = get_queried_object();
+        $text = has_excerpt($post) ? get_the_excerpt($post) : wp_strip_all_tags(strip_shortcodes($post->post_content));
+    } elseif (is_home()) {
+        $text = 'Noticias, comunicados y eventos de Our Future Institute, instituto de inglés en Barranqueras, Chaco.';
+    } elseif (is_category()) {
+        $text = term_description() ?: single_cat_title('Novedades: ', false) . ' de Our Future Institute.';
+    } else {
+        $text = ofi_opt('seo_descripcion') ?: ofi_default_description();
+    }
+    $text = trim(preg_replace('/\s+/', ' ', wp_strip_all_tags((string) $text)));
+    if ($text === '') {
+        $text = ofi_default_description();
+    }
+    return mb_strlen($text) > 160 ? rtrim(mb_substr($text, 0, 157)) . '…' : $text;
+}
+
+function ofi_share_image() {
+    if (is_singular() && has_post_thumbnail()) {
+        $img = wp_get_attachment_image_src(get_post_thumbnail_id(), 'large');
+        if ($img) {
+            return ['url' => $img[0], 'width' => $img[1], 'height' => $img[2]];
+        }
+    }
+    return ['url' => get_template_directory_uri() . '/assets/og-ofi.png', 'width' => 800, 'height' => 420];
+}
+
+function ofi_seo_head() {
+    if (ofi_seo_plugin_active()) {
+        return;
+    }
+    $description = ofi_meta_description();
+    $title = wp_get_document_title();
+    $request = isset($GLOBALS['wp']->request) ? $GLOBALS['wp']->request : '';
+    $url = is_singular() ? get_permalink() : home_url($request ? '/' . $request . '/' : '/');
+    $image = ofi_share_image();
+    $type = is_singular('post') ? 'article' : 'website';
+
+    echo '<meta name="description" content="' . esc_attr($description) . '">' . "\n";
+    echo '<meta property="og:locale" content="es_AR">' . "\n";
+    echo '<meta property="og:site_name" content="Our Future Institute">' . "\n";
+    echo '<meta property="og:type" content="' . esc_attr($type) . '">' . "\n";
+    echo '<meta property="og:title" content="' . esc_attr($title) . '">' . "\n";
+    echo '<meta property="og:description" content="' . esc_attr($description) . '">' . "\n";
+    echo '<meta property="og:url" content="' . esc_url($url) . '">' . "\n";
+    echo '<meta property="og:image" content="' . esc_url($image['url']) . '">' . "\n";
+    echo '<meta property="og:image:width" content="' . (int) $image['width'] . '">' . "\n";
+    echo '<meta property="og:image:height" content="' . (int) $image['height'] . '">' . "\n";
+    echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+
+    if (is_front_page()) {
+        echo '<script type="application/ld+json">' . wp_json_encode(ofi_schema(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
+    }
+}
+add_action('wp_head', 'ofi_seo_head', 2);
+
+/** Ficha del instituto para Google (nombre, dirección, contacto, redes). */
+function ofi_schema() {
+    $data = [
+        '@context'    => 'https://schema.org',
+        '@type'       => ['EducationalOrganization', 'LocalBusiness'],
+        'name'        => 'Our Future Institute',
+        'alternateName' => 'Instituto OFI',
+        'description' => ofi_opt('seo_descripcion') ?: ofi_default_description(),
+        'url'         => home_url('/'),
+        'logo'        => get_template_directory_uri() . '/assets/og-ofi.png',
+        'image'       => get_template_directory_uri() . '/assets/og-ofi.png',
+        'areaServed'  => 'Barranqueras, Resistencia y Gran Resistencia, Chaco',
+        'knowsLanguage' => ['es', 'en'],
+        'address'     => [
+            '@type'           => 'PostalAddress',
+            'addressLocality' => 'Barranqueras',
+            'addressRegion'   => 'Chaco',
+            'addressCountry'  => 'AR',
+        ],
+    ];
+    $direccion = ofi_opt('direccion');
+    if ($direccion) {
+        $street = trim(preg_replace('/,?\s*Barranqueras.*$/i', '', $direccion));
+        if ($street !== '') {
+            $data['address']['streetAddress'] = $street;
+        }
+    }
+    $telefono = ofi_opt('telefono');
+    $whatsapp = preg_replace('/\D+/', '', (string) ofi_opt('whatsapp'));
+    if ($telefono) {
+        $data['telephone'] = $telefono;
+    } elseif ($whatsapp) {
+        $data['telephone'] = '+' . $whatsapp;
+    }
+    if (ofi_opt('email')) {
+        $data['email'] = ofi_opt('email');
+    }
+    $same_as = array_values(array_filter([ofi_opt('instagram'), ofi_opt('facebook')]));
+    if ($same_as) {
+        $data['sameAs'] = $same_as;
+    }
+    return $data;
+}
+
+/** Si no se eligió un ícono del sitio en Personalizar, se usa el escudo. */
+function ofi_favicon_fallback() {
+    if (has_site_icon()) {
+        return;
+    }
+    echo '<link rel="icon" href="' . esc_url(get_template_directory_uri() . '/assets/escudo-ofi.svg') . '" type="image/svg+xml">' . "\n";
+    echo '<link rel="apple-touch-icon" href="' . esc_url(get_template_directory_uri() . '/assets/icono-180.jpg') . '">' . "\n";
+}
+add_action('wp_head', 'ofi_favicon_fallback', 3);
+add_action('admin_head', 'ofi_favicon_fallback');
 
 /* -------------------------------------------------------------------------
  * Contenido inicial de la página de inicio (se carga una sola vez y solo si
