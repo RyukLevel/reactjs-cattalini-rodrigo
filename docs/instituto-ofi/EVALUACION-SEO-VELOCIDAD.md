@@ -48,7 +48,7 @@ Fecha: 14/12/2026 · Tema OFI 2026 v2.1.0 · Medido con Lighthouse 12 sobre el s
 **Imprescindible antes de publicar**
 - Teléfono/WhatsApp y email reales cargados en *Personalizar → Datos del instituto*.
 - Eliminar páginas y entradas de demostración.
-- **Política de privacidad** (Ley 25.326) si hay formulario o WhatsApp.
+- Política de privacidad (Ley 25.326): creada como borrador en Páginas; completar titular y CUIT y publicar.
 - Fotos reales del instituto, aulas y alumnos (con autorización) en lugar de solo íconos.
 
 **Muy recomendable**
