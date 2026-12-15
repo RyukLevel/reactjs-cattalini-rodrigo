@@ -1,0 +1,80 @@
+/* Galería de fotos: solo se carga en la página Galería y en cada álbum. */
+
+.ofi-gallery { padding-bottom: clamp(56px, 8vw, 96px); }
+
+/* Filtros */
+.gl-filters-row { display: flex; flex-wrap: wrap; gap: 24px 40px; margin-bottom: 28px; }
+.gl-filters-label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ofi-muted); }
+.gl-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.gl-chip {
+  min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 0; cursor: pointer;
+  font: 600 15px/1.2 var(--ofi-font); color: var(--ofi-ink); background: var(--ofi-surface);
+  transition: background-color .2s ease, color .2s ease;
+}
+.gl-chip:hover { background: var(--ofi-accent); color: var(--ofi-on-accent); }
+.gl-chip.is-active { background: var(--ofi-blue); color: var(--ofi-white); }
+
+/* Tarjetas de álbum */
+.gl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.gl-card { border: 1px solid var(--ofi-line); border-radius: var(--ofi-radius); overflow: hidden; background: var(--ofi-white); transition: transform .25s ease, box-shadow .25s ease; }
+.gl-card:hover, .gl-card:focus-within { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(20, 48, 60, .14); }
+.gl-card[hidden] { display: none; }
+.gl-card__link { display: block; color: inherit; text-decoration: none; }
+.gl-card__cover { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(135deg, var(--ofi-blue), var(--ofi-blue-dark)); }
+.gl-card__cover img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; object-fit: cover; display: block; transition: transform .4s ease; }
+.gl-card:hover .gl-card__cover img { transform: scale(1.04); }
+.gl-card__empty { position: absolute; inset: 0; }
+.gl-card__body { display: block; padding: 18px 22px 22px; }
+.gl-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 14px; color: var(--ofi-muted); }
+.gl-card__body .gl-card__meta { display: flex; }
+.gl-card h2 { font-size: 20px; margin: 0 0 4px; letter-spacing: -.015em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gl-card__count { font-size: 14px; color: var(--ofi-muted); }
+
+/* Álbum */
+.gl-back { margin: 0 0 12px; font-weight: 700; }
+.gl-back a { text-decoration: none; }
+.ofi-page-hero .gl-card__meta { margin-bottom: 12px; }
+.ofi-album { padding-bottom: 24px; }
+.ofi-album .wp-block-gallery {
+  display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px !important; margin: 0 0 14px !important; padding: 0;
+}
+.ofi-album .wp-block-gallery > .wp-block-image,
+.ofi-album .wp-block-gallery > figure {
+  position: relative; margin: 0 !important; width: auto !important; max-width: none !important; flex: none !important;
+  aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; background: var(--ofi-tint);
+}
+.ofi-album .wp-block-gallery img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; object-fit: cover; display: block; cursor: zoom-in; transition: transform .3s ease; }
+.ofi-album .wp-block-gallery img:hover { transform: scale(1.03); }
+.ofi-album figcaption { display: none !important; }
+.ofi-album > .wp-block-image img { border-radius: 16px; cursor: zoom-in; }
+
+/* Visor de fotos */
+.gl-lb { position: fixed; inset: 0; z-index: 1000; background: rgba(10, 25, 32, .94); display: none; align-items: center; justify-content: center; padding: 56px 72px; }
+.gl-lb.is-open { display: flex; }
+.gl-lb img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 12px; object-fit: contain; }
+.gl-lb button {
+  position: absolute; width: 48px; height: 48px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 255, 255, .14); color: #fff; font-size: 22px; line-height: 1;
+  transition: background-color .2s ease, color .2s ease;
+}
+.gl-lb button:hover, .gl-lb button:focus-visible { background: var(--ofi-accent); color: var(--ofi-on-accent); }
+.gl-lb__close { top: 16px; right: 16px; }
+.gl-lb__prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.gl-lb__next { right: 16px; top: 50%; transform: translateY(-50%); }
+.gl-lb__cap { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; color: #fff; font-size: 14px; }
+body.gl-lb-open { overflow: hidden; }
+
+@media (max-width: 900px) {
+  .gl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ofi-album .wp-block-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .gl-grid { grid-template-columns: minmax(0, 1fr); }
+  .gl-lb { padding: 64px 12px; }
+  .gl-lb__prev { left: 8px; top: auto; bottom: 8px; transform: none; }
+  .gl-lb__next { right: 8px; top: auto; bottom: 8px; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gl-card, .gl-card__cover img, .ofi-album .wp-block-gallery img { transition: none; }
+  .gl-card:hover { transform: none; }
+}

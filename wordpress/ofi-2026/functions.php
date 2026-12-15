@@ -11,9 +11,10 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('OFI_VERSION', '2.2.0');
+define('OFI_VERSION', '2.3.0');
 
 require_once get_template_directory() . '/inc/privacidad.php';
+require_once get_template_directory() . '/inc/galeria.php';
 
 /* -------------------------------------------------------------------------
  * Configuración del tema
@@ -230,6 +231,7 @@ function ofi_default_menu_items() {
         ['Inicio', $home],
         ['Nosotros', $home . '#nosotros'],
         ['Cursos', $home . '#cursos'],
+        ['Galería', get_post_type_archive_link('album') ?: $home . 'galeria/'],
         ['Novedades', ofi_blog_url()],
         ['Contacto', $home . '#contacto'],
     ];
@@ -283,6 +285,8 @@ function ofi_meta_description() {
         $text = has_excerpt($post) ? get_the_excerpt($post) : wp_strip_all_tags(strip_shortcodes($post->post_content));
     } elseif (is_home()) {
         $text = 'Noticias, comunicados y eventos de Our Future Institute, instituto de inglés en Barranqueras, Chaco.';
+    } elseif (is_post_type_archive('album')) {
+        $text = 'Fotos de clases, actos, exámenes y eventos de Our Future Institute, instituto de inglés en Barranqueras, Chaco.';
     } elseif (is_category()) {
         $text = term_description() ?: single_cat_title('Novedades: ', false) . ' de Our Future Institute.';
     } else {
