@@ -274,7 +274,7 @@ function ofi_seo_plugin_active() {
 }
 
 function ofi_default_description() {
-    return 'Instituto de inglés en Barranqueras, Chaco, con más de 20 años. Cursos para niños, adolescentes y adultos, del nivel 0 a exámenes internacionales.';
+    return 'Instituto de inglés en Barranqueras, Chaco, con más de 25 años. Cursos para niños, adolescentes y adultos, del nivel 0 a exámenes internacionales.';
 }
 
 function ofi_meta_description() {

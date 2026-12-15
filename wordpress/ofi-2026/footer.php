@@ -14,7 +14,7 @@ $facebook  = ofi_opt('facebook');
           <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/escudo-ofi.svg'); ?>" alt="" width="40" height="42" class="ofi-brand__shield">
           <span class="ofi-brand__word">our future<span class="ofi-brand__dot">.</span></span>
         </a>
-        <p>Instituto de inglés en Barranqueras, Chaco. Más de 20 años acompañando a alumnos desde el nivel 0 hasta los exámenes internacionales.</p>
+        <p>Instituto de inglés en Barranqueras, Chaco. Más de 25 años acompañando a alumnos desde el nivel 0 hasta los exámenes internacionales.</p>
         <?php if ($instagram || $facebook || $whatsapp) : ?>
           <div class="ofi-social">
             <?php if ($instagram) : ?><a href="<?php echo esc_url($instagram); ?>" target="_blank" rel="noopener" aria-label="Instagram"><?php echo ofi_icon('instagram'); ?></a><?php endif; ?>
