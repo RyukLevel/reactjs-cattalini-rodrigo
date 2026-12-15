@@ -61,7 +61,15 @@
     if (a && /\.(jpe?g|png|webp|gif|avif)(\?|$)/i.test(a.getAttribute('href') || '')) {
       return a.getAttribute('href');
     }
-    return img.currentSrc || img.src;
+    // Usa la versión más grande que WordPress generó para esa foto.
+    var set = img.getAttribute('srcset') || img.getAttribute('data-srcset') || '';
+    var best = '', bestW = 0;
+    set.split(',').forEach(function (part) {
+      var bits = part.trim().split(/\s+/);
+      var w = parseInt(bits[1], 10) || 0;
+      if (bits[0] && w > bestW) { bestW = w; best = bits[0]; }
+    });
+    return best || img.currentSrc || img.src;
   }
 
   function show(i) {
