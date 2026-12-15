@@ -23,6 +23,14 @@
     });
   }
 
+  // Encabezado fijo: se agrega una sombra suave cuando se baja la página
+  var header = document.querySelector('.ofi-header');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('is-stuck', window.scrollY > 8); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   // Novedades: filtro por categoría (datos que inyecta functions.php en `ofiPosts`)
   var grid = document.getElementById('ofiPostGrid');
   if (!grid || typeof window.ofiPosts === 'undefined') return;

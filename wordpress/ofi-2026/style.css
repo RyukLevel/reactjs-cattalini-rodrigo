@@ -50,7 +50,7 @@ Text Domain: ofi
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body {
   margin: 0;
   font-family: var(--ofi-font);
@@ -114,7 +114,10 @@ h3 { font-size: 23px; }
 .ofi-blocks .wp-block-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---------- Encabezado ---------- */
-.ofi-header { background: var(--ofi-white); position: relative; z-index: 20; }
+.ofi-header { background: var(--ofi-white); position: sticky; top: 0; z-index: 50; transition: box-shadow .25s ease; }
+.ofi-header.is-stuck { box-shadow: 0 6px 24px rgba(20, 48, 60, 0.10); }
+body.admin-bar .ofi-header { top: 32px; }
+@media (max-width: 782px) { body.admin-bar .ofi-header { top: 46px; } }
 .ofi-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 18px; }
 .ofi-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
 .ofi-brand__shield { width: 46px; height: auto; display: block; }
@@ -377,6 +380,7 @@ h3 { font-size: 23px; }
 }
 
 @media (max-width: 900px) {
+  html { scroll-padding-top: 84px; }
   .ofi-menu-toggle { display: flex; }
   .ofi-nav {
     display: none; position: absolute; left: var(--ofi-gutter); right: var(--ofi-gutter); top: 100%;
@@ -413,4 +417,5 @@ h3 { font-size: 23px; }
   .ofi-blocks .ofi-card { transition: none; }
   .ofi-blocks .ofi-card:hover { transform: none; }
   .ofi-btn, .ofi-blocks .wp-block-button__link { transition: none; }
+  .ofi-header { transition: none; }
 }
