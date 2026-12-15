@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta de galería · Our Future Institute</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ===== Solo para la maqueta ===== */
+.mk-bar { position: sticky; top: 0; z-index: 100; background: #14303C; color: #fff; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; }
+.mk-bar strong { margin-right: 8px; }
+.mk-bar button { font: 600 14px var(--ofi-font); border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; background: rgba(255,255,255,.12); color: #fff; }
+.mk-bar button.is-on { background: var(--ofi-accent); color: var(--ofi-on-accent); }
+.mk-bar span { opacity: .7; margin-left: auto; }
+.mk-screen { display: none; }
+.mk-screen.is-on { display: block; }
+
+/* ===== Foto de ejemplo (se reemplaza por fotos reales) ===== */
+.ph { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; border: 0; padding: 0; cursor: pointer; color: #fff; }
+.ph::before { content: ""; position: absolute; inset: 0; background: var(--g); }
+.ph svg { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: 38px; height: 38px; opacity: .85; }
+.ph em { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font: 600 12px var(--ofi-font); font-style: normal; opacity: .85; letter-spacing: .04em; }
+.g1 { --g: linear-gradient(135deg, #346880, #2A5A70); }
+.g2 { --g: linear-gradient(135deg, #4a8099, #346880); }
+.g3 { --g: linear-gradient(135deg, #5d93ab, #3d7590); }
+.g4 { --g: linear-gradient(135deg, #2A5A70, #14303C); }
+.g5 { --g: linear-gradient(135deg, #d9a92f, #FFC845); color: #14303C; }
+.g6 { --g: linear-gradient(135deg, #7aa7bb, #4a8099); }
+.tall { aspect-ratio: 3 / 4; }
+.wide { aspect-ratio: 16 / 10; }
+
+/* ===== Portada: franja de fotos ===== */
+.gl-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; gap: 14px; margin-top: 32px; }
+.gl-strip .big { grid-column: span 2; grid-row: span 2; }
+.gl-strip .big .ph { height: 100%; aspect-ratio: auto; min-height: 280px; }
+.gl-more { margin-top: 28px; display: flex; justify-content: center; }
+
+/* ===== Galería: tarjetas de álbum ===== */
+.gl-filters-row { display: flex; flex-wrap: wrap; gap: 24px 40px; margin-bottom: 28px; }
+.gl-filters-row > div > small { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ofi-muted); }
+.gl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.gl-card { border: 1px solid var(--ofi-line); border-radius: var(--ofi-radius); overflow: hidden; background: #fff; transition: transform .25s ease, box-shadow .25s ease; cursor: pointer; }
+.gl-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(20,48,60,.14); }
+.gl-card .ph { border-radius: 0; aspect-ratio: 16 / 10; cursor: pointer; }
+.gl-card__body { padding: 18px 22px 22px; }
+.gl-card__meta { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ofi-muted); margin: 0 0 8px; }
+.gl-card h3 { font-size: 20px; margin: 0 0 4px; letter-spacing: -.015em; }
+.gl-card p.n { margin: 0; font-size: 14px; color: var(--ofi-muted); }
+.gl-card[hidden] { display: none; }
+
+/* ===== Álbum ===== */
+.gl-album { columns: 3; column-gap: 14px; }
+.gl-album .ph { margin: 0 0 14px; break-inside: avoid; }
+.gl-back { padding-bottom: 8px; font-weight: 700; }
+.gl-back a { text-decoration: none; cursor: pointer; }
+
+/* ===== Visor de fotos ===== */
+.lb { position: fixed; inset: 0; z-index: 200; background: rgba(10,25,32,.92); display: none; align-items: center; justify-content: center; padding: 24px; }
+.lb.is-on { display: flex; }
+.lb__img { width: min(900px, 100%); }
+.lb__img .ph { cursor: default; border-radius: 20px; aspect-ratio: 3 / 2; }
+.lb button { position: absolute; background: rgba(255,255,255,.14); color: #fff; border: 0; width: 48px; height: 48px; border-radius: 50%; font-size: 22px; cursor: pointer; }
+.lb button:hover { background: var(--ofi-accent); color: var(--ofi-on-accent); }
+.lb .x { top: 20px; right: 20px; } .lb .p { left: 20px; top: 50%; } .lb .nx { right: 20px; top: 50%; }
+.lb__cap { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; color: #fff; font-size: 14px; }
+
+.mk-note { background: #FFF4D6; border-radius: 14px; padding: 14px 18px; font-size: 15px; margin: 0 0 28px; }
+
+@media (max-width: 900px) { .gl-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } .gl-album { columns: 2; } .gl-strip { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 600px) { .gl-grid { grid-template-columns: minmax(0,1fr); } .gl-album { columns: 1; } .ofi-nav { display: none; } .ofi-menu-toggle { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="mk-bar">
+  <strong>Maqueta · fotos de ejemplo</strong>
+  <button data-s="portada" class="is-on">1 · Portada</button>
+  <button data-s="galeria">2 · Página Galería</button>
+  <button data-s="album">3 · Un álbum</button>
+  <span>Probá los filtros y tocá una foto</span>
+</div>
+
+<header class="ofi-header">
+  <div class="ofi-container ofi-header__inner">
+    <a class="ofi-brand" href="#"><img src="assets/escudo-ofi.svg" alt="" width="46" height="48" class="ofi-brand__shield"><span class="ofi-brand__word">our future<span class="ofi-brand__dot">.</span></span></a>
+    <div class="ofi-nav">
+      <nav><ul class="ofi-menu">
+        <li><a href="#">Inicio</a></li><li><a href="#">Nosotros</a></li><li><a href="#">Cursos</a></li>
+        <li class="current-menu-item"><a href="#" id="navGal">Galería</a></li><li><a href="#">Novedades</a></li><li><a href="#">Contacto</a></li>
+      </ul></nav>
+      <a href="#" class="ofi-btn ofi-btn--accent">Inscribite</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 1 · PORTADA ============ -->
+<main class="mk-screen is-on" id="s-portada">
+  <div class="ofi-container ofi-blocks" style="padding-top:8px;padding-bottom:clamp(56px,8vw,96px)">
+    <section class="ofi-hero" style="opacity:.55">
+      <p class="ofi-badge">Barranqueras, Chaco · más de 25 años enseñando inglés</p>
+      <h1>Del nivel <strong>0</strong> a tu <strong>examen internacional</strong>.</h1>
+      <p>(el resto de la portada queda igual)</p>
+    </section>
+
+    <section class="ofi-section" style="margin-top:clamp(56px,8vw,96px)">
+      <p class="ofi-eyebrow">Galería</p>
+      <h2>Así se vive en Our Future</h2>
+      <p class="ofi-lead" style="max-width:640px">Clases, actos, exámenes y mucho inglés en acción.</p>
+      <div class="gl-strip">
+        <div class="big"><button class="ph g1 open" data-i="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><em>FOTO DE EJEMPLO · Acto de fin de año</em></button></div>
+        <button class="ph g5 open" data-i="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><em>Foto de ejemplo</em></button>
+        <button class="ph g3 open" data-i="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><em>Foto de ejemplo</em></button>
+        <button class="ph g2 open" data-i="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><em>Foto de ejemplo</em></button>
+        <button class="ph g4 open" data-i="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><em>Foto de ejemplo</em></button>
+      </div>
+      <div class="gl-more"><a class="ofi-btn" href="#" data-go="galeria">Ver toda la galería</a></div>
+    </section>
+  </div>
+</main>
+
+<!-- ============ 2 · GALERÍA ============ -->
+<main class="mk-screen" id="s-galeria">
+  <section class="ofi-page-hero"><div class="ofi-container">
+    <h1>Galería</h1>
+    <p class="ofi-lead">Momentos de clases, actos, exámenes y eventos del instituto.</p>
+  </div></section>
+  <div class="ofi-container" style="padding-bottom:clamp(56px,8vw,96px)">
+    <div class="gl-filters-row">
+      <div><small>Tipo</small><div class="ofi-filters" style="margin:0" data-group="tipo">
+        <button class="ofi-filter is-active" data-f="all">Todas</button>
+        <button class="ofi-filter" data-f="eventos">Eventos</button>
+        <button class="ofi-filter" data-f="clases">Clases</button>
+        <button class="ofi-filter" data-f="examenes">Exámenes</button>
+        <button class="ofi-filter" data-f="instituto">Instituto</button>
+      </div></div>
+      <div><small>Año</small><div class="ofi-filters" style="margin:0" data-group="anio">
+        <button class="ofi-filter is-active" data-f="all">Todos</button>
+        <button class="ofi-filter" data-f="2027">2027</button>
+        <button class="ofi-filter" data-f="2026">2026</button>
+      </div></div>
+    </div>
+
+    <div class="gl-grid" id="albums">
+      <article class="gl-card" data-tipo="eventos" data-anio="2026"><div class="ph g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><em>FOTO DE PORTADA</em></div><div class="gl-card__body"><p class="gl-card__meta"><span class="ofi-tag">Eventos</span> Dic 2026</p><h3>Acto de fin de año</h3><p class="n">24 fotos</p></div></article>
+      <article class="gl-card" data-tipo="examenes" data-anio="2026"><div class="ph g5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><em>FOTO DE PORTADA</em></div><div class="gl-card__body"><p class="gl-card__meta"><span class="ofi-tag">Exámenes</span> Nov 2026</p><h3>Entrega de certificados Cambridge</h3><p class="n">18 fotos</p></div></article>
+      <article class="gl-card" data-tipo="eventos" data-anio="2026"><div class="ph g4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><em>FOTO DE PORTADA</em></div><div class="gl-card__body"><p class="gl-card__meta"><span class="ofi-tag">Eventos</span> Oct 2026</p><h3>Semana de Halloween</h3><p class="n">32 fotos</p></div></article>
+      <article class="gl-card" data-tipo="clases" data-anio="2026"><div class="ph g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><em>FOTO DE PORTADA</em></div><div class="gl-card__body"><p class="gl-card__meta"><span class="ofi-tag">Clases</span> Sep 2026</p><h3>Taller de conversación Adults</h3><p class="n">12 fotos</p></div></article>
+      <article class="gl-card" data-tipo="clases" data-anio="2026"><div class="ph g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><em>FOTO DE PORTADA</em></div><div class="gl-card__body"><p class="gl-card__meta"><span class="ofi-tag">Clases</span> Jun 2026</p><h3>Kids: aprendemos jugando</h3><p class="n">20 fotos</p></div></article>
+      <article class="gl-card" data-tipo="instituto" data-anio="2027"><div class="ph g6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><em>FOTO DE PORTADA</em></div><div class="gl-card__body"><p class="gl-card__meta"><span class="ofi-tag">Instituto</span> Feb 2027</p><h3>Nuestras aulas</h3><p class="n">10 fotos</p></div></article>
+    </div>
+    <p class="ofi-empty" id="empty" hidden>No hay álbumes con esa combinación todavía.</p>
+  </div>
+</main>
+
+<!-- ============ 3 · ÁLBUM ============ -->
+<main class="mk-screen" id="s-album">
+  <section class="ofi-page-hero"><div class="ofi-container">
+    <p class="gl-back"><a data-go="galeria">← Volver a la galería</a></p>
+    <p class="gl-card__meta"><span class="ofi-tag">Eventos</span> Diciembre 2026 · 24 fotos</p>
+    <h1>Acto de fin de año</h1>
+    <p class="ofi-lead">Cerramos el año con muestras de cada curso, entrega de certificados y mucha emoción.</p>
+  </div></section>
+  <div class="ofi-container" style="padding-bottom:clamp(56px,8vw,96px)">
+    <div class="gl-album" id="album"></div>
+  </div>
+</main>
+
+<footer class="ofi-footer"><div class="ofi-container"><div class="ofi-footer__bottom" style="border:0"><span>© 2027 Our Future Institute · Barranqueras, Chaco</span></div></div></footer>
+
+<div class="lb" id="lb"><button class="x" aria-label="Cerrar">✕</button><button class="p" aria-label="Anterior">‹</button><div class="lb__img" id="lbImg"></div><button class="nx" aria-label="Siguiente">›</button><div class="lb__cap" id="lbCap"></div></div>
+
+<script>
+(function () {
+  var cam = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  var gs = ['g1','g2','g3','g4','g5','g6'], shapes = ['', 'tall', '', 'wide', '', 'tall', 'wide', '', ''];
+  var total = 9, cur = 0;
+
+  // pestañas de la maqueta
+  function show(id) {
+    document.querySelectorAll('.mk-screen').forEach(function (s) { s.classList.toggle('is-on', s.id === 's-' + id); });
+    document.querySelectorAll('.mk-bar button').forEach(function (b) { b.classList.toggle('is-on', b.dataset.s === id); });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.mk-bar button').forEach(function (b) { b.onclick = function () { show(b.dataset.s); }; });
+  document.querySelectorAll('[data-go]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); show(a.dataset.go); }; });
+  document.getElementById('navGal').onclick = function (e) { e.preventDefault(); show('galeria'); };
+
+  // álbum de ejemplo
+  var album = document.getElementById('album');
+  for (var i = 0; i < total; i++) {
+    album.insertAdjacentHTML('beforeend', '<button class="ph ' + gs[i % 6] + ' ' + shapes[i] + ' open" data-i="' + i + '">' + cam + '<em>Foto de ejemplo ' + (i + 1) + '</em></button>');
+  }
+
+  // visor
+  var lb = document.getElementById('lb');
+  function draw() {
+    document.getElementById('lbImg').innerHTML = '<div class="ph ' + gs[cur % 6] + '">' + cam + '<em>FOTO DE EJEMPLO ' + (cur + 1) + '</em></div>';
+    document.getElementById('lbCap').textContent = 'Acto de fin de año · ' + (cur + 1) + ' de ' + total;
+  }
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest('.open');
+    if (o) { cur = (+o.dataset.i) % total; draw(); lb.classList.add('is-on'); }
+  });
+  lb.querySelector('.x').onclick = function () { lb.classList.remove('is-on'); };
+  lb.querySelector('.p').onclick = function () { cur = (cur + total - 1) % total; draw(); };
+  lb.querySelector('.nx').onclick = function () { cur = (cur + 1) % total; draw(); };
+  lb.onclick = function (e) { if (e.target === lb) lb.classList.remove('is-on'); };
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('is-on')) return;
+    if (e.key === 'Escape') lb.classList.remove('is-on');
+    if (e.key === 'ArrowLeft') lb.querySelector('.p').click();
+    if (e.key === 'ArrowRight') lb.querySelector('.nx').click();
+  });
+
+  // filtros
+  var sel = { tipo: 'all', anio: 'all' };
+  document.querySelectorAll('[data-group]').forEach(function (g) {
+    g.querySelectorAll('.ofi-filter').forEach(function (b) {
+      b.onclick = function () {
+        g.querySelectorAll('.ofi-filter').forEach(function (x) { x.classList.remove('is-active'); });
+        b.classList.add('is-active'); sel[g.dataset.group] = b.dataset.f;
+        var n = 0;
+        document.querySelectorAll('#albums .gl-card').forEach(function (c) {
+          var ok = (sel.tipo === 'all' || c.dataset.tipo === sel.tipo) && (sel.anio === 'all' || c.dataset.anio === sel.anio);
+          c.hidden = !ok; if (ok) n++;
+        });
+        document.getElementById('empty').hidden = n > 0;
+      };
+    });
+  });
+  document.querySelectorAll('#albums .gl-card').forEach(function (c) { c.onclick = function () { show('album'); }; });
+})();
+</script>
+</body>
+</html>
