@@ -118,6 +118,8 @@ h3 { font-size: 23px; }
 .ofi-header.is-stuck { box-shadow: 0 6px 24px rgba(20, 48, 60, 0.10); }
 body.admin-bar .ofi-header { top: 32px; }
 @media (max-width: 782px) { body.admin-bar .ofi-header { top: 46px; } }
+/* Bajo 600px la barra de WordPress deja de ser fija: el menú pega al borde. */
+@media (max-width: 600px) { body.admin-bar .ofi-header { top: 0; } }
 .ofi-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 18px; }
 .ofi-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
 .ofi-brand__shield { width: 46px; height: auto; display: block; }
