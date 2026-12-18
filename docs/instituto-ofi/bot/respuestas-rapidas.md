@@ -45,7 +45,7 @@ En breve te respondemos. 🙌
 | `/requisitos` | Qué hay que presentar |
 | `/cursos` | Qué cursos hay y desde qué edad |
 | `/examenes` | Cambridge y Oxford |
-| `/apoyo` | Clases de apoyo |
+| `/apoyo` | Clases particulares (por hora) |
 | `/direccion` | Dónde queda |
 | `/horarios` | Horario de atención |
 | `/receso` | Si el instituto está cerrado |
@@ -113,11 +113,13 @@ Si querés saber niveles, fechas o aranceles, contanos la edad y el nivel del al
 
 ### `/apoyo`
 
-> No cargar hasta confirmar si se ofrecen clases de apoyo y con qué condiciones.
+```
+Ofrecemos *clases particulares de inglés*, por hora. 📖
 
+El horario se coordina con cada alumno según su disponibilidad. Contanos la edad y qué necesita reforzar y armamos la propuesta.
 ```
-PENDIENTE
-```
+
+> Cuando se defina el valor, agregar al final: `💰 Valor por hora: PENDIENTE (vigente desde PENDIENTE)`.
 
 ### `/direccion`
 
@@ -147,6 +149,35 @@ Dejanos tu consulta y te respondemos apenas volvamos.
 *Our Future Institute*
 ```
 
+## Métricas: cómo medir las consultas
+
+**Qué mide la app por sí sola** (Herramientas para la empresa → *Estadísticas*): mensajes enviados, entregados, leídos y recibidos. Sirve para ver el movimiento general, pero **no dice de qué tema consultan ni cuántas veces se usó cada atajo**.
+
+**Para saber de qué consultan, usamos etiquetas.** Es una función gratuita de la app: se le pone una etiqueta de color a cada chat.
+
+| Etiqueta | Se usa cuando la consulta es sobre |
+|---|---|
+| Inscripción | Cuándo y cómo inscribirse |
+| Costos | Cuánto sale |
+| Cursos | Cursos y edades |
+| Exámenes | Cambridge y Oxford |
+| Apoyo | Clases particulares |
+| Ubicación | Dirección y horarios |
+| Inscripto | La persona ya se inscribió |
+| Web | Llegó desde el botón de la web |
+
+Una persona puede tener más de una etiqueta. Al terminar la semana, se filtran los chats por etiqueta y se cuenta cuántos hay.
+
+**Registro semanal.** Una planilla simple (Google Sheets o Excel), una fila por semana:
+
+| Semana | Consultas nuevas | Inscripción | Costos | Cursos | Exámenes | Apoyo | Ubicación | Se inscribieron | Desde la web |
+|---|---|---|---|---|---|---|---|---|---|
+| 01/02 | | | | | | | | | |
+
+Con 4 o 5 semanas ya se ve qué preguntan más, cuántas consultas terminan en inscripción y si conviene sumar o cambiar atajos.
+
+**Medir la web.** Para saber cuántos llegan desde la web, el botón de WhatsApp del sitio puede abrir el chat con un texto ya escrito, por ejemplo "Hola, vengo de la web". Ese texto permite etiquetar *Web* de inmediato. Si más adelante querés contar cuántos hacen clic en el botón, se puede registrar con Google Analytics (el plan ya contemplaba Site Kit). Ese cambio lo hago en el tema de WordPress y lo vemos aparte.
+
 ## Qué actualizar cuando cambie el calendario
 
 | Cuándo | Qué hacer |
@@ -161,5 +192,5 @@ Dejanos tu consulta y te respondemos apenas volvamos.
 - [ ] Importe de la inscripción y cuotas
 - [ ] Día exacto de apertura de inscripciones
 - [ ] Detalle de exámenes Cambridge y Oxford (niveles y fechas)
-- [ ] Si hay clases de apoyo y bajo qué condiciones
+- [ ] Valor por hora de las clases particulares
 - [ ] Referencias para llegar al instituto (opcional)
