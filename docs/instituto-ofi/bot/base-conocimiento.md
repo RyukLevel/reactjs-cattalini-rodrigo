@@ -1,13 +1,13 @@
 # Bot de WhatsApp · Instituto Ofi (Our Future Institute)
 
-Borrador v0.1 · Texto del bot: **respuestas fijas, sin IA**.
+Borrador v0.2 · Texto del bot: **respuestas fijas, sin IA**.
 Regla de oro: todo lo que dice `PENDIENTE` lo completa el instituto. Nunca se inventa un dato.
 
 ## 0. Cómo se usa este archivo
 
-- Cada **bloque** de abajo es un mensaje que el bot envía.
+- Cada **bloque** de la sección 5 es un mensaje que el bot envía.
 - Los datos se escriben **una sola vez** en la sección 1 y se reutilizan en los mensajes.
-- Los mensajes de **inscripción y costos** tienen dos versiones (ANTES / DESPUÉS). Se activa la que corresponda cambiando el interruptor de la sección 2.
+- Los mensajes que cambian con el calendario (receso, inscripción, costos) se activan con los interruptores de la sección 2.
 - Formato WhatsApp: `*negrita*`, `_cursiva_`. Cada mensaje corto: ideal menos de 600 caracteres.
 
 ## 1. Datos del instituto (única fuente de verdad)
@@ -16,11 +16,10 @@ Regla de oro: todo lo que dice `PENDIENTE` lo completa el instituto. Nunca se in
 |---|---|
 | Nombre | Our Future Institute (Instituto Ofi) |
 | Trayectoria | Más de 25 años |
-| Ciudad | Barranqueras, Chaco |
-| Dirección | PENDIENTE |
+| Dirección | Av. Laprida 5298, Barranqueras, Chaco |
 | Referencias para llegar | PENDIENTE |
-| Link de Google Maps | PENDIENTE |
-| Horario de secretaría | PENDIENTE |
+| Mapa | https://www.google.com/maps?q=Av.+Laprida+5298+Barranqueras+Chaco (confirmar que ubica bien el instituto) |
+| Horario de secretaría | 17 a 20 hs (desde febrero 2027) |
 | Web | ourfuture.com.ar |
 | Instagram | PENDIENTE |
 | Email | PENDIENTE |
@@ -29,35 +28,36 @@ Regla de oro: todo lo que dice `PENDIENTE` lo completa el instituto. Nunca se in
 
 | Interruptor | Valor actual | Qué activa |
 |---|---|---|
+| Receso | **SÍ** (hasta febrero 2027) | SÍ = se agrega el aviso de receso a la bienvenida y se usa el mensaje de receso en "Hablar con una persona" |
 | Estado de inscripciones | **ANTES** | ANTES = mensaje 2A / DESPUÉS = mensaje 2B |
-| Fecha de apertura de inscripciones | PENDIENTE (__/__/2027) | Se usa en el mensaje 2A |
+| Apertura de inscripciones | Febrero 2027 (día exacto: PENDIENTE) | Se usa en el mensaje 2A |
 | Costos vigentes desde | PENDIENTE | Se usa en el mensaje 2B |
 
-## 3. Cursos y edades (para el mensaje 1)
+## 3. Datos para los mensajes
 
-| Segmento | Edades | Niveles | Días y horarios |
-|---|---|---|---|
-| Niños | PENDIENTE | PENDIENTE | PENDIENTE |
-| Adolescentes | PENDIENTE | PENDIENTE | PENDIENTE |
-| Adultos (desde nivel 0) | PENDIENTE | PENDIENTE | PENDIENTE |
-| Preparación de exámenes internacionales | PENDIENTE | PENDIENTE | PENDIENTE |
+**Cursos (mensaje 1).** No se publican edades por curso ni horarios: el curso se determina una vez inscripto el alumno. Solo se informa que se puede empezar **desde los 6 años**, desde el nivel 0 hasta exámenes internacionales.
 
-Costos (se usan solo si el interruptor está en DESPUÉS):
+**Exámenes (mensaje 3).** Cambridge y Oxford. Detalle (cuáles, niveles, fechas): PENDIENTE.
+
+**Requisitos de inscripción (mensaje 2).**
+- Fotocopia de DNI.
+- Importe de la inscripción (monto: PENDIENTE).
+- ¿Prueba de nivel?: PENDIENTE
+- Autorización de uso de imagen: PENDIENTE (se recomienda incluirla en la ficha)
+
+**Costos (solo si el interruptor de inscripción está en DESPUÉS).**
 
 | Concepto | Importe |
 |---|---|
-| Matrícula | PENDIENTE |
-| Cuota mensual niños | PENDIENTE |
-| Cuota mensual adolescentes | PENDIENTE |
-| Cuota mensual adultos | PENDIENTE |
+| Inscripción | PENDIENTE |
+| Cuota mensual | PENDIENTE |
 | Medios de pago | PENDIENTE |
 
-## 4. Requisitos de inscripción (para el mensaje 2)
+## 4. Aviso de receso
 
-- Documentación: PENDIENTE
-- Pasos: PENDIENTE
-- ¿Hay prueba de nivel?: PENDIENTE
-- Autorización de uso de imagen: PENDIENTE (se recomienda incluirla en la ficha)
+Si el interruptor "Receso" está en SÍ, el bot agrega esta línea a la bienvenida:
+
+> 🏖️ El instituto está de receso hasta febrero de 2027. Podés dejar tu consulta y te respondemos cuando volvamos.
 
 ## 5. Mensajes del bot
 
@@ -66,25 +66,23 @@ Costos (se usan solo si el interruptor está en DESPUÉS):
 ```
 ¡Hola! 👋 Soy el asistente de *Our Future Institute*, el instituto de inglés de Barranqueras con más de 25 años de trayectoria.
 
+🏖️ El instituto está de receso hasta febrero de 2027, pero te puedo adelantar información.
+
 Elegí una opción escribiendo el número:
 
-1️⃣ Cursos y edades
+1️⃣ Cursos
 2️⃣ Inscripción y requisitos
 3️⃣ Exámenes internacionales
 4️⃣ Dirección y horarios
 5️⃣ Hablar con una persona
 ```
 
-### Mensaje 1 · Cursos y edades
+### Mensaje 1 · Cursos
 
 ```
-Tenemos cursos para todas las edades, desde el nivel 0 hasta exámenes internacionales:
+Enseñamos inglés desde el *nivel 0* hasta la preparación de *exámenes internacionales*.
 
-👧 *Niños*: PENDIENTE
-🧑 *Adolescentes*: PENDIENTE
-👩 *Adultos* (desde nivel 0): PENDIENTE
-
-Días y horarios: PENDIENTE
+Podés empezar *desde los 6 años*. El curso y el horario se definen al momento de inscribirse, según el nivel de cada alumno.
 
 Escribí *0* para volver al menú o *5* para hablar con una persona.
 ```
@@ -94,7 +92,11 @@ Escribí *0* para volver al menú o *5* para hablar con una persona.
 ```
 Las inscripciones 2027 todavía no están abiertas. 📅
 
-Comienzan el *PENDIENTE (fecha)*. A partir de ese día podés escribirnos y te pasamos los requisitos, costos y cupos.
+Comienzan en *febrero de 2027*. A partir de ahí podés escribirnos y te pasamos los costos y cupos.
+
+Para inscribirte vas a necesitar:
+• Fotocopia de DNI
+• El importe de la inscripción
 
 Escribí *0* para volver al menú o *5* para hablar con una persona.
 ```
@@ -104,48 +106,51 @@ Escribí *0* para volver al menú o *5* para hablar con una persona.
 ```
 Inscripciones abiertas ✅
 
-*Requisitos*: PENDIENTE
-*Pasos*: PENDIENTE
+*Para inscribirte*, presentate en el instituto con:
+• Fotocopia de DNI
+• Importe de la inscripción: PENDIENTE
 
 *Costos* (vigentes desde PENDIENTE):
-• Matrícula: PENDIENTE
 • Cuota mensual: PENDIENTE
 • Medios de pago: PENDIENTE
 
-Escribí *5* si querés que una persona te acompañe en la inscripción, o *0* para volver al menú.
+Escribí *5* si querés que una persona te acompañe, o *0* para volver al menú.
 ```
 
 ### Mensaje 3 · Exámenes internacionales
 
 ```
-Preparamos a nuestros alumnos para exámenes internacionales: PENDIENTE (cuáles).
+Preparamos a nuestros alumnos para exámenes internacionales de *Cambridge* y *Oxford*.
 
-Fechas de examen e inscripción: PENDIENTE
-
-Escribí *5* para consultar con una persona, o *0* para volver al menú.
+Para conocer niveles, fechas y aranceles, escribí *5* y una persona te informa. Escribí *0* para volver al menú.
 ```
 
 ### Mensaje 4 · Dirección y horarios
 
 ```
 📍 *Dónde estamos*
-PENDIENTE (dirección), Barranqueras, Chaco
-Referencia: PENDIENTE
-Mapa: PENDIENTE
+Av. Laprida 5298, Barranqueras, Chaco
+Mapa: https://www.google.com/maps?q=Av.+Laprida+5298+Barranqueras+Chaco
 
 🕒 *Horario de secretaría*
-PENDIENTE
+17 a 20 hs (desde febrero de 2027)
 
 Escribí *0* para volver al menú.
 ```
 
-### Mensaje 5 · Hablar con una persona
+### Mensaje 5 · Hablar con una persona (con receso)
+
+```
+Dejanos tu consulta en un solo mensaje y te respondemos apenas volvamos. 🙌
+
+El instituto está de receso hasta febrero de 2027. Desde entonces atendemos de 17 a 20 hs.
+```
+
+### Mensaje 5 · Hablar con una persona (sin receso)
 
 ```
 Perfecto, te paso con secretaría. 🙌
-Te responden en el horario de atención: PENDIENTE.
-
-Mientras tanto, podés contarnos tu consulta en un solo mensaje así te responden más rápido.
+Atendemos de 17 a 20 hs. Contanos tu consulta en un solo mensaje así te respondemos más rápido.
 ```
 
 ### Mensaje cuando no entiende
@@ -153,13 +158,6 @@ Mientras tanto, podés contarnos tu consulta en un solo mensaje así te responde
 ```
 No logré entender tu mensaje 😅
 Escribí el *número* de la opción que buscás (1 a 5), o *5* para hablar con una persona.
-```
-
-### Mensaje fuera de horario (opcional)
-
-```
-Gracias por escribir a *Our Future Institute*. En este momento la secretaría no está atendiendo.
-Horario: PENDIENTE. Te respondemos apenas volvamos. 🙌
 ```
 
 ## 6. Preguntas frecuentes reales (completar con las de la secretaría)
