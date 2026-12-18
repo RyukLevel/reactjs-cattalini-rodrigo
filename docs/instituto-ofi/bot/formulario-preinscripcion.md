@@ -20,14 +20,17 @@ Our Future Institute · Av. Laprida 5298, Barranqueras, Chaco.
 | # | Pregunta (texto exacto) | Tipo | ¿Obligatoria? | Configuración |
 |---|---|---|---|---|
 | 1 | Nombre y apellido | Respuesta corta | Sí | Si es para un menor, poné el nombre del adulto responsable. |
-| 2 | Teléfono de WhatsApp | Respuesta corta | Sí | Validación → *Número* → *Es un número*. Descripción: "Con código de área, sin 0 ni 15. Ejemplo: 3625123456". |
-| 3 | Correo electrónico | Respuesta corta | Sí | Validación → *Texto* → *Correo electrónico*. |
-| 4 | Edad de la persona que quiere cursar | Respuesta corta | Sí | Validación → *Número* → *Entre* 3 y 99. |
+| 2 | Teléfono de WhatsApp | Respuesta corta | Sí | ⋮ → Validación de respuesta → *Expresión regular* → *Coincide con* → `^[0-9]{10}$`. Mensaje de error: "Escribí 10 números, con código de área y sin 0 ni 15. Ejemplo: 3625123456." |
+| 3 | Correo electrónico | Respuesta corta | Sí | ⋮ → Validación de respuesta → *Texto* → *Correo electrónico*. Mensaje de error: "Revisá el correo: tiene que ser algo como nombre@mail.com." |
+| 4 | Edad de la persona que quiere cursar | Respuesta corta | Sí | ⋮ → Validación de respuesta → *Número* → *Entre* 3 y 99. Mensaje de error: "Escribí la edad en números, por ejemplo 12." |
 | 5 | ¿Qué te interesa? | Casillas de verificación | No | Opciones: `Curso de inglés` · `Examen internacional (Cambridge / Oxford)` · `Clases particulares` · `Todavía no lo sé` |
 | 6 | ¿Cómo nos conociste? | Desplegable | No | Opciones: `Instagram` · `Facebook` · `Web` · `Recomendación` · `Pasé por el instituto` · `Otro` |
 | 7 | Autorización de datos | Casilla de verificación | Sí | Opción única: `Acepto que Our Future Institute use estos datos solo para contactarme por la inscripción.` |
 
 Las preguntas 5 y 6 son opcionales a propósito, para no cansar a quien completa. La 6 se conecta con las métricas: sabés qué canal trae más gente.
+
+> **Importante:** la validación no viene activada. Hay que prenderla pregunta por pregunta desde los tres puntos (⋮) de cada una, abajo a la derecha. Solo funciona en preguntas de *Respuesta corta* o *Párrafo*.
+> Si no aparece esa opción, alternativa para la edad: *Desplegable* con rangos (`6 a 8`, `9 a 12`, `13 a 17`, `18 o más`).
 
 ## Paso 3 · Mensaje de confirmación
 
